@@ -242,34 +242,43 @@
     .sip-row { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(28px, 4vw, 56px); align-items: center; }
     .sip .desc { color: var(--muted); }
 
-    /* ---------- Kartu proyek ---------- */
-    .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-    .card { display: flex; flex-direction: column; padding: 0; border: 0; border-radius: 26px; overflow: hidden; background: var(--band); text-align: left; cursor: pointer; transition: box-shadow .25s; }
-    .card:hover { box-shadow: 0 0 0 3px var(--red); }
-    .card:active { scale: .98; }
+    /* ---------- Proyek: isi tampil di halaman, demo di popup ---------- */
+    .works { display: grid; gap: clamp(40px, 5vw, 68px); }
+    .work { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(28px, 4vw, 60px); align-items: center; }
+    .work:nth-child(even) .work-v { order: 1; } .work:nth-child(even) { grid-template-columns: 1.15fr 1fr; }
+    .work h3 { font-size: clamp(1.4rem, 2.2vw, 1.9rem); }
+    .work .desc { margin-top: 10px; color: var(--muted); font-size: 18px; } .work .facts { margin-top: 20px; gap: 14px; } .work .stack { margin-top: 20px; } .work .acts { margin-top: 24px; }
+    .work-v { position: relative; align-self: stretch; min-height: 300px; padding: 0; border: 0; border-radius: 28px 28px 28px 0; overflow: hidden; cursor: pointer; background: none; transition: box-shadow .25s; }
+    .work-v:hover { box-shadow: 0 0 0 4px var(--red); }
+    .work-v .vis { height: 100%; }
+    .work-hint { position: absolute; right: 16px; top: 16px; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 15px 15px 15px 0; background: #fff; color: #2A0710; --tint: #FFC2CB; transition: scale .3s cubic-bezier(.2,1.6,.4,1); } .work-v:hover .work-hint { scale: 1.15; }
+    .work-hint .i { width: 21px; height: 21px; }
+    .sip-facts { grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 40px; }
+    .try b { display: block; font: 750 1.3rem/1.2 var(--display); } .try small { display: block; margin-top: 5px; font-size: 16px; color: var(--muted); }
+    .plus { flex: none; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 15px 15px 15px 0; background: var(--red); color: #fff; }
+    .plus .i { stroke-width: 2.4; transition: rotate .35s cubic-bezier(.2,1.6,.4,1); } .try:hover .plus .i { rotate: 90deg; }
+    .pop-m { width: min(680px, calc(100vw - 48px)); } .pop-m .demo, .pop-m .xf { padding: 6px; background: transparent !important; } .pop-m .xf-g button { margin-inline: 0; width: 100%; }
     .vis { position: relative; display: grid; place-items: center; height: 210px; overflow: hidden; }
     .v-maroon { background: var(--maroon); } .v-pink { background: #FFD3DA; } .v-red { background: var(--red); } .v-dark { background: #2A0710; }
-    .card-t { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 22px 24px; line-height: 1.4; }
-    .card-t b, .try b { display: block; font: 750 1.3rem/1.2 var(--display); } .card-t small, .try small { display: block; margin-top: 5px; font-size: 16px; color: var(--muted); }
     .plus { flex: none; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 15px 15px 15px 0; background: var(--red); color: #fff; }
     .plus .i { stroke-width: 2.4; transition: rotate .35s cubic-bezier(.2,1.6,.4,1); }
-    .card:hover .plus .i, .try:hover .plus .i { rotate: 90deg; }
+    .work-v:hover .plus .i, .try:hover .plus .i { rotate: 90deg; }
     .v-rows { display: grid; gap: 11px; width: 58%; }
     .v-rows i { height: 16px; width: var(--w); border-radius: 5px; background: #FF8E9B; translate: var(--x) 0; rotate: var(--r); transition: all .5s calc(var(--k) * 50ms) cubic-bezier(.2,1.3,.4,1); }
     .v-rows i:nth-child(even) { background: #A92B42; }
-    .card:hover .v-rows i { width: 100%; translate: 0 0; rotate: 0deg; background: #6FE0B7; }
+    .work-v:hover .v-rows i { width: 100%; translate: 0 0; rotate: 0deg; background: #6FE0B7; }
     .v-badge { position: absolute; right: 9%; bottom: 18%; width: 64px; height: 64px; display: grid; place-items: center; border-radius: 20px 20px 0 20px; background: #fff; color: var(--dark); --tint: #FFC2CB; transition: translate .5s cubic-bezier(.2,1.3,.4,1), rotate .5s; } .v-badge .i { width: 34px; height: 34px; }
-    .card:hover .v-badge { translate: -30px -16px; rotate: -12deg; }
+    .work-v:hover .v-badge { translate: -30px -16px; rotate: -12deg; }
     .v-gauge { width: min(66%, 270px); fill: none; stroke-width: 24; stroke-linecap: round; overflow: visible; }
     .needle { transform-origin: 110px 112px; transform: rotate(-52deg); transition: transform .8s cubic-bezier(.2,1.5,.4,1); }
-    .card:hover .needle { transform: rotate(62deg); }
+    .work-v:hover .needle { transform: rotate(62deg); }
     .v-bars { display: flex; align-items: flex-end; gap: 12px; width: 60%; height: 66%; }
     .v-bars i { flex: 1; height: var(--h); border-radius: 8px 8px 0 0; background: #fff; transform-origin: 50% 100%; } .v-bars i:nth-child(odd) { background: #FF9BA8; }
-    .anim .card:hover .v-bars i { animation: up .6s calc(var(--k) * 60ms) cubic-bezier(.2,1.4,.4,1) backwards; } @keyframes up { from { transform: scaleY(0); } }
+    .anim .work-v:hover .v-bars i { animation: up .6s calc(var(--k) * 60ms) cubic-bezier(.2,1.4,.4,1) backwards; } @keyframes up { from { transform: scaleY(0); } }
     .v-dash { display: grid; grid-template-columns: 1.5fr 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 10px; width: 66%; height: 66%; }
     .v-dash i { border-radius: 12px; background: #651223; transition: scale .4s cubic-bezier(.2,1.6,.4,1); } .v-dash .a { grid-row: span 2; background: #fff; padding: 14px; display: grid; } .v-dash .c { background: var(--red); } .v-dash .d { grid-column: span 2; background: #FF8E9B; }
     .v-dash svg { width: 100%; height: 100%; } .v-dash path { fill: none; stroke: var(--red); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-    .card:hover .v-dash i { scale: 1.05; }
+    .work-v:hover .v-dash i { scale: 1.05; }
     .try { display: flex; align-items: center; gap: 18px; width: 100%; margin-top: 36px; padding: 18px 22px; border: 0; border-radius: 22px; background: var(--surface); text-align: left; line-height: 1.4; cursor: pointer; transition: box-shadow .25s; }
     .try:hover { box-shadow: 0 0 0 3px var(--red); } .try > .i { width: 40px; height: 40px; stroke-width: 1.4; } .try .plus { margin-left: auto; }
 
@@ -367,7 +376,7 @@
     .p-rep { grid-template-columns: 1fr; gap: 36px; background: var(--maroon); color: #fff; border-radius: 36px; padding: clamp(24px, 4.6vw, 64px); --tint: #A92B42; --muted: #FFD3DA; --ink: #fff; --line: #7B2A3B; }
     .rep-top { display: grid; grid-template-columns: 1fr 1.12fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
     .new { display: inline-block; vertical-align: middle; margin-left: 8px; padding: 5px 11px; border-radius: 10px 10px 10px 0; background: var(--mint); color: var(--dark); font: 700 15px/1.2 var(--body); letter-spacing: 0; }
-    .p-rep .demo { background: #fff; color: var(--dark); --ink: var(--dark); --muted: #74525B; --line: #E6D3D8; --up: #0A6B4B; --up-bg: #C9F2E1; --down: #A50D22; --down-bg: #FFDCE1; }
+    .old-rep { --ink: var(--dark); --muted: #74525B; --line: #E6D3D8; --up: #0A6B4B; --up-bg: #C9F2E1; --down: #A50D22; --down-bg: #FFDCE1; }
     .seg { display: inline-flex; padding: 4px; border-radius: 13px; background: #F8EEF0; }
     .seg button { min-height: 40px; padding: 0 15px; border: 0; border-radius: 10px; background: transparent; font-size: 15px; font-weight: 650; cursor: pointer; color: #74525B; }
     .seg button[aria-pressed="true"] { background: var(--dark); color: #fff; }
@@ -512,7 +521,7 @@
     [data-theme="dark"] .xf-g button:hover { background: #300E18; }
     [data-theme="dark"] .xf-g button[aria-pressed="true"], [data-theme="dark"] .xf-top .btn { background: #6B1A2B; }
     [data-theme="dark"] .rep .who { --tint: #7A1F31; }
-    [data-theme="dark"] .p-rep .seg { background: #300E18; } [data-theme="dark"] .p-rep .seg button { color: #CFA5AF; } [data-theme="dark"] .p-rep .seg button[aria-pressed="true"] { background: #FCEDF0; color: var(--dark); }
+    [data-theme="dark"] #report-demo .seg { background: #300E18; } [data-theme="dark"] #report-demo .seg button { color: #CFA5AF; } [data-theme="dark"] #report-demo .seg button[aria-pressed="true"] { background: #FCEDF0; color: var(--dark); }
 
     /* ---------- Responsif ---------- */
     @media (max-width: 1310px) {
@@ -529,9 +538,10 @@
       .dock { position: fixed; z-index: 60; inset: auto 0 0; display: grid; grid-template-columns: repeat(6, 1fr); padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); }
       .dock a { display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 54px; border-radius: 12px; text-decoration: none; font-size: 12px; font-weight: 600; line-height: 1.2; }
       .dock a.here { background: var(--red); color: #fff; --tint: #FF8E9B; }
-      .hero-grid, .head, .proj, .p-calc, .rep-top, .cv, .c-row, .ai, .sip-row { grid-template-columns: minmax(0, 1fr); }
+      .hero-grid, .head, .proj, .p-calc, .rep-top, .cv, .c-row, .ai, .work, .work:nth-child(even), .sip-facts { grid-template-columns: minmax(0, 1fr); }
       .p-calc .demo { order: 0; }
       .portrait { justify-self: center; width: min(78%, 330px); }
+      .work:nth-child(even) .work-v { order: 0; } .sip-facts { gap: 18px; }
       .trips { flex-direction: column; height: 520px; }
       .trip:not(.open) .cap .i { display: none; }
       .nav { background: var(--maroon); }
@@ -568,7 +578,7 @@
       .caps { gap: 18px 14px; } .caps li { flex-direction: column; gap: 6px; font-size: 16px; }
       .chat { margin-inline: -8px; } .chat-top { flex-wrap: wrap; } .chat .seg { margin-left: 0; width: 100%; } .chat .seg button { flex: 1; }
       .skill-set { gap: 30px 18px; } .skill li { font-size: 15.5px; } .skill h3 { font-size: 1.05rem; }
-      .cards { grid-template-columns: 1fr; gap: 16px; } .vis { height: 170px; } .card-t { padding: 18px; }
+      .work-v { min-height: 200px; } .work .acts .btn { flex: 1 1 100%; }
       .pop { width: 100vw; max-height: 94dvh; margin: auto 0 0; border-radius: 26px 26px 0 0; } .pop-head { padding: 14px 14px 14px 18px; gap: 12px; } .pop-head > .i { width: 32px; height: 32px; } .pop-body { padding: 18px 18px 28px; } .pop-foot { padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); } .pop-foot .btn { padding: 0 12px; font-size: 15px; } .pop-foot .small { text-align: center; }
       .toast { bottom: calc(92px + env(safe-area-inset-bottom)); white-space: nowrap; }
       .c-list a { gap: 12px; }
@@ -841,26 +851,20 @@
           <div class="role"><b>Teknologi</b><ul><li><svg class="i"><use href="#term"/></svg>Python</li><li><svg class="i"><use href="#code"/></svg>JavaScript</li><li><svg class="i"><use href="#server"/></svg>PHP</li><li><svg class="i"><use href="#web"/></svg>HTML</li></ul></div>
         </div>
 
-        <button type="button" class="try pp" data-open="sip-demo" aria-haspopup="dialog"><svg class="i"><use href="#filter"/></svg><span><b>Coba filter lewat grafik</b><small>Klik satu batang, semua grafik ikut berubah</small></span><span class="plus"><svg class="i"><use href="#plus"/></svg></span></button>
-        <dialog class="pop" id="sip-demo" aria-labelledby="sip-demo-t">
-          <div class="pop-head"><svg class="i"><use href="#filter"/></svg><div><h3 id="sip-demo-t">Coba filter lewat grafik</h3><p>Simulasi kecil dari halaman Analitik</p></div><button type="button" class="x" data-close aria-label="Tutup"><svg class="i"><use href="#x"/></svg></button></div>
-          <div class="pop-body">
-        <div class="sip-row">
-          <div class="xf" id="xf">
-            <div class="xf-top"><div><output id="xf-n">24</output> <span>temuan contoh</span></div><button type="button" class="btn b-dark" id="xf-reset" disabled>Reset filter</button></div>
-            <div class="xf-charts" id="xf-charts"></div>
-            <p class="small">Simulasi kecil dengan data ilustratif.</p>
-          </div>
-          <div>
-            <h3>Klik satu grafik, semua grafik ikut tersaring</h3>
-            <p class="desc">Coba klik salah satu batang. Di SIP Monitor, cara yang sama dipakai untuk menelusuri temuan tanpa menyusun filter satu per satu.</p>
-            <ul class="facts">
+        <ul class="facts sip-facts">
               <li><svg class="i"><use href="#warn"/></svg><div><b>Daftar perlu perhatian</b><span>Temuan Critical, lewat target, lewat 30 hari, atau belum punya PIC terkumpul di halaman depan.</span></div></li>
               <li><svg class="i"><use href="#db"/></svg><div><b>Terhubung ke Google Sheet</b><span>Tim tetap mengisi di spreadsheet, dashboard membaca datanya.</span></div></li>
               <li><svg class="i"><use href="#down"/></svg><div><b>Siap dibawa rapat</b><span>Ringkasan bisa diunduh ke PPT dan PDF, atau langsung dicetak.</span></div></li>
             </ul>
+        <button type="button" class="try pp" data-open="sip-demo" aria-haspopup="dialog"><svg class="i"><use href="#filter"/></svg><span><b>Coba filter lewat grafik</b><small>Klik satu batang, semua grafik ikut berubah</small></span><span class="plus"><svg class="i"><use href="#plus"/></svg></span></button>
+        <dialog class="pop pop-m" id="sip-demo" aria-labelledby="sip-demo-t">
+          <div class="pop-head"><svg class="i"><use href="#filter"/></svg><div><h3 id="sip-demo-t">Coba filter lewat grafik</h3><p>Klik satu batang, semua grafik ikut berubah</p></div><button type="button" class="x" data-close aria-label="Tutup"><svg class="i"><use href="#x"/></svg></button></div>
+          <div class="pop-body">
+            <div class="xf" id="xf">
+            <div class="xf-top"><div><output id="xf-n">24</output> <span>temuan contoh</span></div><button type="button" class="btn b-dark" id="xf-reset" disabled>Reset filter</button></div>
+            <div class="xf-charts" id="xf-charts"></div>
+            <p class="small">Simulasi kecil dengan data ilustratif.</p>
           </div>
-        </div>
           </div>
         </dialog>
       </div>
@@ -870,29 +874,54 @@
     <section class="sec wrap" id="projects" aria-labelledby="h-proj">
       <div class="head">
         <h2 id="h-proj">Proyek lain</h2>
-        <p>Tiga aplikasi web yang saling menyambung untuk data tNPS, ditambah dashboard Power BI. Klik kartunya untuk melihat detail dan mencoba demonya.</p>
+        <p>Tiga aplikasi web yang saling menyambung, dari data mentah sampai laporan, ditambah dashboard Power BI.</p>
       </div>
-        <div class="cards">
-          <button type="button" class="card pp" style="--d:0" data-open="tool-cleansing" aria-haspopup="dialog"><span class="vis v-maroon" aria-hidden="true"><span class="v-rows"><i style="--w:52%;--x:4%;--r:-5deg;--k:0"></i><i style="--w:70%;--x:16%;--r:4deg;--k:1"></i><i style="--w:44%;--x:30%;--r:-7deg;--k:2"></i><i style="--w:64%;--x:0%;--r:6deg;--k:3"></i><i style="--w:50%;--x:24%;--r:-3deg;--k:4"></i></span><span class="v-badge"><svg class="i"><use href="#broom"/></svg></span></span><span class="card-t"><span><b>Rekap &amp; Data Cleansing Tool</b><small>Baris ganda dan format berantakan jadi data siap pakai.</small></span><span class="plus"><svg class="i"><use href="#plus"/></svg></span></span></button>
-          <button type="button" class="card pp" style="--d:1" data-open="tool-pivot" aria-haspopup="dialog"><span class="vis v-pink" aria-hidden="true"><svg class="v-gauge" viewBox="0 0 220 124"><path d="M20 112A90 90 0 0 1 128 24" stroke="#8C2236"/><path d="M137 26A90 90 0 0 1 176 51" stroke="#FFC83D"/><path d="M182 58A90 90 0 0 1 200 112" stroke="#35B58C"/><g class="needle"><path d="M110 112V42" stroke="#2A0710" stroke-width="7"/></g><circle cx="110" cy="112" r="11" fill="#2A0710" stroke="none"/></svg></span><span class="card-t"><span><b>tNPS Auto-Pivot Calculator</b><small>Geser jumlah responden, skor tNPS langsung keluar.</small></span><span class="plus"><svg class="i"><use href="#plus"/></svg></span></span></button>
-          <button type="button" class="card pp" style="--d:0" data-open="tool-report" aria-haspopup="dialog"><span class="vis v-red" aria-hidden="true"><span class="v-bars"><i style="--h:42%;--k:0"></i><i style="--h:60%;--k:1"></i><i style="--h:50%;--k:2"></i><i style="--h:74%;--k:3"></i><i style="--h:66%;--k:4"></i><i style="--h:92%;--k:5"></i></span></span><span class="card-t"><span><b>Rekap tNPS per Channel</b><small>Laporan mingguan dan bulanan, lengkap dengan perbandingan.</small></span><span class="plus"><svg class="i"><use href="#plus"/></svg></span></span></button>
-          <button type="button" class="card pp" style="--d:1" data-open="powerbi" aria-haspopup="dialog"><span class="vis v-dark" aria-hidden="true"><span class="v-dash"><i class="a"><svg viewBox="0 0 120 50" preserveAspectRatio="none"><path pathLength="1" d="M4 42L26 28L48 34L70 16L92 22L116 6"/></svg></i><i class="b"></i><i class="c"></i><i class="d"></i></span></span><span class="card-t"><span><b>Dashboard Power BI</b><small>Dashboard Customer Experience yang bisa langsung dicoba.</small></span><span class="plus"><svg class="i"><use href="#plus"/></svg></span></span></button>
+        <div class="works">
+        <article class="work pp" id="proyek-tool-cleansing">
+          <button type="button" class="work-v" data-open="tool-cleansing" aria-haspopup="dialog" aria-label="Lihat cara kerjanya: Rekap &amp; Data Cleansing Tool"><span class="vis v-maroon" aria-hidden="true"><span class="v-rows"><i style="--w:52%;--x:4%;--r:-5deg;--k:0"></i><i style="--w:70%;--x:16%;--r:4deg;--k:1"></i><i style="--w:44%;--x:30%;--r:-7deg;--k:2"></i><i style="--w:64%;--x:0%;--r:6deg;--k:3"></i><i style="--w:50%;--x:24%;--r:-3deg;--k:4"></i></span><span class="v-badge"><svg class="i"><use href="#broom"/></svg></span></span><span class="work-hint" aria-hidden="true"><svg class="i"><use href="#expand"/></svg></span></button>
+          <div>
+            <h3>Rekap &amp; Data Cleansing Tool</h3>
+            <p class="desc">Aplikasi web yang merapikan data survei kepuasan pelanggan secara otomatis.</p>
+            <ul class="facts"><li><svg class="i"><use href="#warn"/></svg><div><b>Masalah</b><span>Data survei mentah datang dengan baris ganda, kolom berantakan, dan format yang tidak seragam.</span></div></li><li><svg class="i"><use href="#check"/></svg><div><b>Hasil</b><span>Data rapi dan konsisten, siap dihitung skornya.</span></div></li></ul>
+            <ul class="stack"><li><svg class="i"><use href="#db"/></svg>Data Processing</li><li><svg class="i"><use href="#broom"/></svg>Data Cleansing</li><li><svg class="i"><use href="#web"/></svg>Web App</li></ul>
+            <div class="acts"><a href="https://rekapin-nps.vercel.app/" target="_blank" rel="noopener" class="btn b-red">Buka tool<svg class="i"><use href="#go"/></svg></a><button type="button" class="btn b-line" data-open="tool-cleansing" aria-haspopup="dialog"><svg class="i"><use href="#tap"/></svg>Lihat cara kerjanya</button></div>
+          </div>
+        </article>
+        <article class="work pp" id="proyek-tool-pivot">
+          <button type="button" class="work-v" data-open="tool-pivot" aria-haspopup="dialog" aria-label="Coba hitung skor: tNPS Auto-Pivot Calculator"><span class="vis v-pink" aria-hidden="true"><svg class="v-gauge" viewBox="0 0 220 124"><path d="M20 112A90 90 0 0 1 128 24" stroke="#8C2236"/><path d="M137 26A90 90 0 0 1 176 51" stroke="#FFC83D"/><path d="M182 58A90 90 0 0 1 200 112" stroke="#35B58C"/><g class="needle"><path d="M110 112V42" stroke="#2A0710" stroke-width="7"/></g><circle cx="110" cy="112" r="11" fill="#2A0710" stroke="none"/></svg></span><span class="work-hint" aria-hidden="true"><svg class="i"><use href="#expand"/></svg></span></button>
+          <div>
+            <h3>tNPS Auto-Pivot Calculator</h3>
+            <p class="desc">Kalkulator yang menghitung dan merekap skor tNPS untuk Mobile dan IndiHome.</p>
+            <ul class="facts"><li><svg class="i"><use href="#warn"/></svg><div><b>Masalah</b><span>Skor tNPS harus dihitung manual dari data survei.</span></div></li><li><svg class="i"><use href="#check"/></svg><div><b>Hasil</b><span>Skor per kategori dan periode keluar otomatis untuk dua layanan utama Telkomsel.</span></div></li></ul>
+            <ul class="stack"><li><svg class="i"><use href="#pivot"/></svg>Auto-Pivot</li><li><svg class="i"><use href="#calc"/></svg>tNPS Calculation</li><li><svg class="i"><use href="#phone"/></svg>Mobile &amp; IndiHome</li></ul>
+            <div class="acts"><a href="https://tnps-autopivot.vercel.app/" target="_blank" rel="noopener" class="btn b-red">Buka tool<svg class="i"><use href="#go"/></svg></a><button type="button" class="btn b-line" data-open="tool-pivot" aria-haspopup="dialog"><svg class="i"><use href="#tap"/></svg>Coba hitung skor</button></div>
+          </div>
+        </article>
+        <article class="work pp" id="proyek-tool-report">
+          <button type="button" class="work-v" data-open="tool-report" aria-haspopup="dialog" aria-label="Lihat contoh laporan: Rekap tNPS per Channel"><span class="vis v-red" aria-hidden="true"><span class="v-bars"><i style="--h:42%;--k:0"></i><i style="--h:60%;--k:1"></i><i style="--h:50%;--k:2"></i><i style="--h:74%;--k:3"></i><i style="--h:66%;--k:4"></i><i style="--h:92%;--k:5"></i></span></span><span class="work-hint" aria-hidden="true"><svg class="i"><use href="#expand"/></svg></span></button>
+          <div>
+            <h3>Rekap tNPS per Channel</h3>
+            <p class="desc">Laporan mingguan dan bulanan untuk IndiHome, Mobile, dan Non-assisted, lengkap dengan perbandingan bulan ke bulan.</p>
+            <ul class="facts"><li><svg class="i"><use href="#cal"/></svg><div><b>Periode fleksibel</b><span>Bulan berjalan dibandingkan otomatis dengan periode yang sama bulan lalu, atau atur tanggal sendiri. Perubahan tampil dalam poin atau persen.</span></div></li><li><svg class="i"><use href="#nodes"/></svg><div><b>Channel bisa diatur</b><span>Tentukan unit mana yang masuk ke tiap channel, tanpa unggah ulang.</span></div></li><li><svg class="i"><use href="#send"/></svg><div><b>Siap dikirim</b><span>Salin tabel atau unduh Excel. Data diolah di browser, tidak dikirim ke server.</span></div></li></ul>
+            <ul class="stack"><li><svg class="i"><use href="#gauge"/></svg>Scorecard</li><li><svg class="i"><use href="#delta"/></svg>MoM Analysis</li><li><svg class="i"><use href="#tap"/></svg>Non-assisted</li></ul>
+            <div class="acts"><a href="https://tnps-report-wam.vercel.app/" target="_blank" rel="noopener" class="btn b-red">Buka tool<svg class="i"><use href="#go"/></svg></a><button type="button" class="btn b-line" data-open="tool-report" aria-haspopup="dialog"><svg class="i"><use href="#tap"/></svg>Lihat contoh laporan</button></div>
+          </div>
+        </article>
+        <article class="work pp" id="proyek-powerbi">
+          <button type="button" class="work-v" data-open="powerbi" aria-haspopup="dialog" aria-label="Lihat di sini: Dashboard Power BI"><span class="vis v-dark" aria-hidden="true"><span class="v-dash"><i class="a"><svg viewBox="0 0 120 50" preserveAspectRatio="none"><path pathLength="1" d="M4 42L26 28L48 34L70 16L92 22L116 6"/></svg></i><i class="b"></i><i class="c"></i><i class="d"></i></span></span><span class="work-hint" aria-hidden="true"><svg class="i"><use href="#expand"/></svg></span></button>
+          <div>
+            <h3>Dashboard Power BI</h3>
+            <p class="desc">Dua dashboard untuk memantau pengalaman pelanggan Mobile dan IndiHome.</p>
+            <ul class="facts"><li><svg class="i"><use href="#eye"/></svg><div><b>tNPS Customer Experience</b><span>Tren sentimen pelanggan, pengalaman saat komplain, saat membeli, dan di tiap titik layanan. Laporan ini publik.</span></div></li><li><svg class="i"><use href="#lock"/></svg><div><b>Customer Care NPS</b><span>Jumlah responden, sebaran promotor dan detraktor, tren bulanan, serta skor per unit layanan dan regional. Laporan aslinya internal.</span></div></li></ul>
+            <ul class="stack"><li><svg class="i"><use href="#chart"/></svg>Power BI</li><li><svg class="i"><use href="#calc"/></svg>Excel</li><li><svg class="i"><use href="#target"/></svg>tNPS Analytics</li></ul>
+            <div class="acts"><a href="https://app.powerbi.com/view?r=eyJrIjoiNjc3ODBiNzktZWZmZS00OTcwLWIyOWUtNzkzMTc2M2E2ZjFlIiwidCI6ImZjNzQzMDc1LTkzZWQtNGE1Yy04MmMwLWNhNWVhYzkxNDIyMCIsImMiOjEwfQ%3D%3D" target="_blank" rel="noopener" class="btn b-red">Buka laporan publik<svg class="i"><use href="#go"/></svg></a><button type="button" class="btn b-line" data-open="powerbi" aria-haspopup="dialog"><svg class="i"><use href="#tap"/></svg>Lihat di sini</button></div>
+          </div>
+        </article>
         </div>
-      <div>
-        <dialog class="pop" id="tool-cleansing" aria-labelledby="tool-cleansing-t">
-          <div class="pop-head"><svg class="i"><use href="#broom"/></svg><div><h3 id="tool-cleansing-t">Rekap &amp; Data Cleansing Tool</h3><p>Merapikan data survei mentah</p></div><button type="button" class="x" data-close aria-label="Tutup"><svg class="i"><use href="#x"/></svg></button></div>
+        <dialog class="pop pop-m" id="tool-cleansing" aria-labelledby="tool-cleansing-t">
+          <div class="pop-head"><svg class="i"><use href="#broom"/></svg><div><h3 id="tool-cleansing-t">Rekap &amp; Data Cleansing Tool</h3><p>Simulasi dengan data contoh</p></div><button type="button" class="x" data-close aria-label="Tutup"><svg class="i"><use href="#x"/></svg></button></div>
           <div class="pop-body">
-          <div class="proj">
-        <div>
-          <p class="desc">Aplikasi web mandiri yang mengotomasi pembersihan data dan rekap survei kepuasan pelanggan tNPS, sehingga data siap dianalisis lebih cepat dan konsisten.</p>
-          <ul class="facts">
-            <li><svg class="i"><use href="#warn"/></svg><div><b>Masalah</b><span>Data survei mentah datang dengan baris ganda, kolom berantakan, dan format yang tidak seragam.</span></div></li>
-            <li><svg class="i"><use href="#check"/></svg><div><b>Hasil</b><span>Dataset rapi dan konsisten, siap masuk ke tahap perhitungan skor.</span></div></li>
-          </ul>
-          <ul class="stack"><li><svg class="i"><use href="#db"/></svg>Data Processing</li><li><svg class="i"><use href="#broom"/></svg>Data Cleansing</li><li><svg class="i"><use href="#web"/></svg>Web App</li></ul>
-          <a href="https://rekapin-nps.vercel.app/" target="_blank" rel="noopener" class="btn b-red">Buka tool<svg class="i"><use href="#go"/></svg></a>
-        </div>
-        <div class="demo d-clean">
+            <div class="demo d-clean">
           <div class="demo-top"><b id="clean-title">Data mentah</b><button class="btn b-red" type="button" id="clean-btn"><svg class="i"><use href="#broom"/></svg><span>Rapikan data</span></button></div>
           <div class="sheet" id="sheet">
             <table>
@@ -909,22 +938,11 @@
           <p class="small" id="clean-note" aria-live="polite">5 baris, 1 di antaranya ganda, format campur. Contoh data ilustratif.</p>
         </div>
           </div>
-          </div><div class="pop-foot"><button type="button" class="btn b-line" data-open="powerbi"><svg class="i"><use href="#back"/></svg>Sebelumnya</button><span class="small">1 dari 4 proyek</span><button type="button" class="btn b-line" data-open="tool-pivot">Berikutnya<svg class="i"><use href="#next"/></svg></button></div>
         </dialog>
-        <dialog class="pop" id="tool-pivot" aria-labelledby="tool-pivot-t">
-          <div class="pop-head"><svg class="i"><use href="#calc"/></svg><div><h3 id="tool-pivot-t">tNPS Auto-Pivot Calculator</h3><p>Menghitung skor tNPS Mobile dan IndiHome</p></div><button type="button" class="x" data-close aria-label="Tutup"><svg class="i"><use href="#x"/></svg></button></div>
+        <dialog class="pop pop-m" id="tool-pivot" aria-labelledby="tool-pivot-t">
+          <div class="pop-head"><svg class="i"><use href="#calc"/></svg><div><h3 id="tool-pivot-t">tNPS Auto-Pivot Calculator</h3><p>Simulasi dengan data contoh</p></div><button type="button" class="x" data-close aria-label="Tutup"><svg class="i"><use href="#x"/></svg></button></div>
           <div class="pop-body">
-          <div class="proj p-calc">
-        <div>
-          <p class="desc">Kalkulator dan rekap otomatis untuk menghitung <strong>Transactional Net Promoter Score (tNPS)</strong> segmen Mobile dan IndiHome, supaya kalkulasi metrik kepuasan pelanggan selesai instan dan akurat.</p>
-          <ul class="facts">
-            <li><svg class="i"><use href="#bolt"/></svg><div><b>Fitur utama</b><span>Rekap data survei otomatis tanpa hitung manual, skor tNPS per kategori dan periode.</span></div></li>
-            <li><svg class="i"><use href="#layers"/></svg><div><b>Cakupan layanan</b><span>Lini utama Telkomsel: segmen Mobile dan IndiHome, diolah terstruktur.</span></div></li>
-          </ul>
-          <ul class="stack"><li><svg class="i"><use href="#pivot"/></svg>Auto-Pivot</li><li><svg class="i"><use href="#calc"/></svg>tNPS Calculation</li><li><svg class="i"><use href="#phone"/></svg>Mobile &amp; IndiHome</li></ul>
-          <a href="https://tnps-autopivot.vercel.app/" target="_blank" rel="noopener" class="btn b-red">Buka tool<svg class="i"><use href="#go"/></svg></a>
-        </div>
-        <div class="demo d2 on-color" id="calc-demo">
+            <div class="demo d2 on-color" id="calc-demo">
           <div class="score"><output id="score" for="r-pr r-pa r-de">46</output><p>Geser jumlah responden, skor tNPS langsung ikut berubah.</p></div>
           <div class="bar" id="bar" aria-hidden="true"><i style="background:#0A6B4B"></i><i style="background:#FFC83D"></i><i style="background:#8C1026"></i></div>
           <div class="rng"><svg class="i"><use href="#happy"/></svg><label for="r-pr">Promotor</label><input id="r-pr" type="range" min="0" max="500" value="320"><output></output></div>
@@ -933,19 +951,11 @@
           <p class="small">Contoh perhitungan, angka ilustratif.</p>
         </div>
           </div>
-          </div><div class="pop-foot"><button type="button" class="btn b-line" data-open="tool-cleansing"><svg class="i"><use href="#back"/></svg>Sebelumnya</button><span class="small">2 dari 4 proyek</span><button type="button" class="btn b-line" data-open="tool-report">Berikutnya<svg class="i"><use href="#next"/></svg></button></div>
         </dialog>
-        <dialog class="pop" id="tool-report" aria-labelledby="tool-report-t">
-          <div class="pop-head"><svg class="i"><use href="#report"/></svg><div><h3 id="tool-report-t">Rekap tNPS per Channel</h3><p>Laporan mingguan dan bulanan per channel</p></div><button type="button" class="x" data-close aria-label="Tutup"><svg class="i"><use href="#x"/></svg></button></div>
+        <dialog class="pop pop-m" id="tool-report" aria-labelledby="tool-report-t">
+          <div class="pop-head"><svg class="i"><use href="#report"/></svg><div><h3 id="tool-report-t">Rekap tNPS per Channel</h3><p>Simulasi dengan data contoh</p></div><button type="button" class="x" data-close aria-label="Tutup"><svg class="i"><use href="#x"/></svg></button></div>
           <div class="pop-body">
-          <div class="proj p-rep on-color">
-        <div class="rep-top">
-          <div>
-            <p class="desc">Tool laporan untuk mengelola data tNPS <strong>IndiHome, Mobile, dan Non-assisted</strong> secara <strong>mingguan dan bulanan</strong>. Hasilnya scorecard dan tabel laporan per channel, lengkap dengan perbandingan bulan ke bulan.</p>
-            <ul class="stack"><li><svg class="i"><use href="#cal"/></svg>Weekly &amp; Monthly</li><li><svg class="i"><use href="#gauge"/></svg>Scorecard</li><li><svg class="i"><use href="#delta"/></svg>MoM Analysis</li><li><svg class="i"><use href="#tap"/></svg>Non-assisted</li></ul>
-            <a href="https://tnps-report-wam.vercel.app/" target="_blank" rel="noopener" class="btn b-white">Buka tool<svg class="i"><use href="#go"/></svg></a>
-          </div>
-          <div class="demo" id="report-demo">
+            <div class="demo" id="report-demo">
             <div class="demo-top"><b>Rekap per channel</b>
               <div class="seg" role="group" aria-label="Pilih periode contoh"><button type="button" data-p="w" aria-pressed="true">Mingguan</button><button type="button" data-p="m" aria-pressed="false">Bulanan</button></div>
             </div>
@@ -960,28 +970,13 @@
             </table>
             <p class="small">Contoh tampilan, angka ilustratif.</p>
           </div>
-        </div>
-        <ul class="facts">
-          <li><svg class="i"><use href="#cal"/></svg><div><b>Periode fleksibel</b><span>Otomatis MTD dibanding periode yang sama bulan lalu, atau atur rentang tanggal sendiri.</span></div></li>
-          <li><svg class="i"><use href="#delta"/></svg><div><b>MoM dua cara</b><span>Tampilkan perubahan sebagai selisih poin atau pertumbuhan persen.</span></div></li>
-          <li><svg class="i"><use href="#nodes"/></svg><div><b>Pemetaan channel</b><span>Atur unit mana yang masuk ke tiap channel, langsung berlaku tanpa unggah ulang.</span></div></li>
-          <li><svg class="i"><use href="#send"/></svg><div><b>Siap dikirim</b><span>Salin tabel atau unduh Excel. Data diolah di browser, tidak dikirim ke server.</span></div></li>
-        </ul>
           </div>
-          </div><div class="pop-foot"><button type="button" class="btn b-line" data-open="tool-pivot"><svg class="i"><use href="#back"/></svg>Sebelumnya</button><span class="small">3 dari 4 proyek</span><button type="button" class="btn b-line" data-open="powerbi">Berikutnya<svg class="i"><use href="#next"/></svg></button></div>
         </dialog>
-        <dialog class="pop" id="powerbi" aria-labelledby="powerbi-t">
-          <div class="pop-head"><svg class="i"><use href="#chart"/></svg><div><h3 id="powerbi-t">Dashboard Power BI</h3><p>Customer Experience dan Customer Care NPS</p></div><button type="button" class="x" data-close aria-label="Tutup"><svg class="i"><use href="#x"/></svg></button></div>
+        <dialog class="pop " id="powerbi" aria-labelledby="powerbi-t">
+          <div class="pop-head"><svg class="i"><use href="#chart"/></svg><div><h3 id="powerbi-t">Dashboard Power BI</h3><p>Pilih dashboard yang ingin dilihat</p></div><button type="button" class="x" data-close aria-label="Tutup"><svg class="i"><use href="#x"/></svg></button></div>
           <div class="pop-body">
-          <div class="pbi">
-<dl class="meta">
-          <div><svg class="i"><use href="#user"/></svg><span><dt>Peran</dt><dd>Business Analyst</dd></span></div>
-          <div><svg class="i"><use href="#chart"/></svg><span><dt>Tools</dt><dd>Power BI &amp; Excel</dd></span></div>
-          <div><svg class="i"><use href="#chat"/></svg><span><dt>Domain</dt><dd>Customer Experience</dd></span></div>
-          <div><svg class="i"><use href="#target"/></svg><span><dt>Fokus</dt><dd>tNPS Analytics</dd></span></div>
-        </dl>
-
-        <div class="tabs" role="tablist" aria-label="Pilih dashboard">
+            <div class="pbi">
+<div class="tabs" role="tablist" aria-label="Pilih dashboard">
           <button class="tab" role="tab" id="tab-1" aria-controls="bi-1" aria-selected="true"><svg class="i"><use href="#gauge"/></svg>tNPS Customer Experience</button>
           <button class="tab" role="tab" id="tab-2" aria-controls="bi-2" aria-selected="false" tabindex="-1"><svg class="i"><use href="#head"/></svg>Customer Care NPS</button>
         </div>
@@ -1010,9 +1005,8 @@
           <div class="screen"><a class="shot" href="cx-operational.webp" target="_blank" rel="noopener"><img src="cx-operational.webp" width="1411" height="741" alt="Customer Care NPS Dashboard: KPI responden, NPS, distribusi promotor, tren skor, dan promoter rate per regional" loading="lazy"></a></div>
         </div>
           </div>
-          </div><div class="pop-foot"><button type="button" class="btn b-line" data-open="tool-report"><svg class="i"><use href="#back"/></svg>Sebelumnya</button><span class="small">4 dari 4 proyek</span><button type="button" class="btn b-line" data-open="tool-cleansing">Berikutnya<svg class="i"><use href="#next"/></svg></button></div>
+          </div>
         </dialog>
-      </div>
     </section>
 
     <!-- ============ CV ============ -->
