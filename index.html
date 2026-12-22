@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#D8102C">
+  <meta name="theme-color" content="#D8102C" id="tc">
   <title>Albert Rapael Aritonang — Business Analyst Portfolio</title>
   <meta name="description" content="Portofolio Albert Rapael Aritonang, Business Analyst di Telkomsel: tNPS analytics, Power BI dashboard, dan tools otomasi data.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M10 2h12a8 8 0 018 8v10a8 8 0 01-8 8H2V10a8 8 0 018-8z' fill='%23D8102C'/%3E%3Cpath d='M9 21v-5M15 21V9M21 21v-8' stroke='%23fff' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -506,6 +506,38 @@
 
     /* Ganti tema: warna baru menyebar dari tombol */
     ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+    /* ---------- Mode gelap untuk bagian berwarna ---------- */
+    [data-theme="dark"] .nav { background: #1B050B; box-shadow: inset 0 -1px 0 #51222E; }
+    [data-theme="dark"] .links a:hover, [data-theme="dark"] .theme { background: #3B1420; }
+    [data-theme="dark"] .links a.here { background: var(--red); }
+    [data-theme="dark"] .mark { background: var(--red); color: #fff; }
+    [data-theme="dark"] .hero { background: #1B050B; }
+    [data-theme="dark"] .hero h1 { color: #FF5A70; }
+    [data-theme="dark"] .portrait-in, [data-theme="dark"] .portrait::after { background: var(--red); }
+    [data-theme="dark"] .ask-zone { background: linear-gradient(#1B050B 50%, #221603 50%); }
+    [data-theme="dark"] .flag { background: #221603; --ink: #FFE9B8; --muted: #D9BC7E; --tint: #8A5A00; --line: #5A4210; }
+    [data-theme="dark"] .flag h2, [data-theme="dark"] .flag .way > b, [data-theme="dark"] .flag .role > b { color: var(--yellow); }
+    [data-theme="dark"] .flag .pick button:hover { background: #3A2808; }
+    [data-theme="dark"] .flag .pick button[aria-selected="true"] { background: var(--yellow); color: var(--dark); --tint: #fff; --muted: #5C2A20; }
+    [data-theme="dark"] .flag .stage { border-color: #5A4210; }
+    [data-theme="dark"] .sip { background: #2B030B; }
+    [data-theme="dark"] .p-rep { background: #38060F; }
+    [data-theme="dark"] .xf, [data-theme="dark"] .p-rep .demo { background: #1B050B; color: #FCEDF0; --ink: #FCEDF0; --muted: #CFA5AF; --line: #51222E; --up: #83EBC5; --up-bg: #10402F; --down: #FF9BA8; --down-bg: #5E1322; }
+    [data-theme="dark"] .xf .small { color: #CFA5AF; }
+    [data-theme="dark"] .xf-g button:hover { background: #300E18; }
+    [data-theme="dark"] .xf-g button[aria-pressed="true"] { background: #6B1A2B; }
+    [data-theme="dark"] .xf-top .btn { background: #6B1A2B; }
+    [data-theme="dark"] .rep .who { --tint: #7A1F31; }
+    [data-theme="dark"] .p-rep .seg { background: #300E18; } [data-theme="dark"] .p-rep .seg button { color: #CFA5AF; } [data-theme="dark"] .p-rep .seg button[aria-pressed="true"] { background: #FCEDF0; color: var(--dark); }
+    [data-theme="dark"] .p-calc .demo { background: #33230A; color: #FFE9B8; --tint: #8A5A00; }
+    [data-theme="dark"] .p-calc .score output { color: var(--yellow); }
+    [data-theme="dark"] .rng input { accent-color: var(--yellow); }
+    [data-theme="dark"] .contact, [data-theme="dark"] footer { background: #06231A; color: #D5F7EA; }
+    [data-theme="dark"] .contact { --tint: #14614A; }
+    [data-theme="dark"] .contact h2 { color: var(--mint); }
+    [data-theme="dark"] .c-list li, [data-theme="dark"] .c-list li:last-child { border-color: #1F5C48; }
+    [data-theme="dark"] .contact .b-dark { background: var(--mint); color: var(--dark); --tint: #fff; }
 
     /* ---------- Responsif ---------- */
     @media (max-width: 1180px) { .nav .btn { display: none; } }
@@ -1026,9 +1058,15 @@
     var ANIM = document.documentElement.classList.contains('anim');
 
     // Tema terang/gelap
+    function syncTheme() {
+      var dark = document.documentElement.getAttribute('data-theme') === 'dark', b = $('#theme');
+      $('#tc').setAttribute('content', dark ? '#1B050B' : '#D8102C');
+      b.title = dark ? 'Ganti ke mode terang' : 'Ganti ke mode gelap'; b.setAttribute('aria-label', b.title);
+    }
+    syncTheme();
     $('#theme').addEventListener('click', function () {
       var root = document.documentElement, dark = root.getAttribute('data-theme') === 'dark';
-      function swap() { if (dark) root.removeAttribute('data-theme'); else root.setAttribute('data-theme', 'dark'); }
+      function swap() { if (dark) root.removeAttribute('data-theme'); else root.setAttribute('data-theme', 'dark'); syncTheme(); }
       if (ANIM && document.startViewTransition) {
         var q = this.getBoundingClientRect(), x = q.left + q.width / 2, y = q.top + q.height / 2;
         document.startViewTransition(swap).ready.then(function () {
@@ -1286,14 +1324,15 @@
         function frame(t) {
           if (!on) { busy = false; return; }
           var k = Math.min(Math.max(t - last, 0) / 1000, .05); last = t;
+          var dk = document.documentElement.getAttribute('data-theme') === 'dark';
           g.clearRect(0, 0, W, H); g.textAlign = 'center'; g.textBaseline = 'middle';
           ps.forEach(function (o) {
             o.y -= o.v * k; if (o.y < -60) { o.y = H + 60; o.x = Math.random(); }
             var x = o.x * W + Math.sin(t / 1600 + o.p) * 14, ax = x - mx, ay = o.y - my, L = Math.hypot(ax, ay) || 1, f = Math.max(0, 1 - L / 170) * 70;
             o.dx += (ax / L * f - o.dx) * .09; o.dy += (ay / L * f - o.dy) * .09;
             g.save(); g.translate(x + o.dx, o.y + o.dy); g.rotate(Math.sin(t / 2200 + o.p) * .16);
-            g.fillStyle = '#C40C26'; bubble(g, o.s); g.fill();
-            g.fillStyle = '#DF2A43'; g.font = '800 ' + o.s * .46 + 'px Anybody, sans-serif'; g.fillText(o.n, 0, o.s * .03); g.restore();
+            g.fillStyle = dk ? '#2E0A13' : '#C40C26'; bubble(g, o.s); g.fill();
+            g.fillStyle = dk ? '#4C1421' : '#DF2A43'; g.font = '800 ' + o.s * .46 + 'px Anybody, sans-serif'; g.fillText(o.n, 0, o.s * .03); g.restore();
           });
           requestAnimationFrame(frame);
         }
