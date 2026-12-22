@@ -2,10 +2,11 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#ECEFF3" id="theme-color-meta">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#D8102C">
   <title>Albert Rapael Aritonang — Business Analyst Portfolio</title>
   <meta name="description" content="Portofolio Albert Rapael Aritonang, Business Analyst di Telkomsel: tNPS analytics, Power BI dashboard, dan tools otomasi data.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M10 2h12a8 8 0 018 8v10a8 8 0 01-8 8H2V10a8 8 0 018-8z' fill='%23D8102C'/%3E%3Cpath d='M9 21v-5M15 21V9M21 21v-8' stroke='%23fff' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
 
   <!-- Set tema sebelum render (mencegah kedip) -->
   <script>
@@ -20,940 +21,854 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400..800&family=Anybody:wdth,wght@50..150,400..900&display=swap" rel="stylesheet">
 
   <style>
+    /* Warna mengikuti kategori tNPS: marun = detraktor, kuning = pasif, hijau = promotor */
     :root {
-      --bg: #ECEFF3;
+      --bg: #FFFFFF;
+      --band: #F8EEF0;
       --surface: #FFFFFF;
-      --surface-2: #F4F6F9;
-      --ink: #0E1726;
-      --muted: #586577;
-      --line: #D5DCE5;
-      --red: #E3122C;
-      --red-ink: #B50E22;
-      --blue: #2F6BFF;
-      --passive: #A3AEBD;
-      --hero: #0E1726;
-      --hero-ink: #F2F5F9;
-      --hero-muted: #9FB0C6;
-      --grid: rgba(14, 23, 38, .06);
-      --shadow: 0 1px 2px rgba(14,23,38,.04), 0 18px 40px -20px rgba(14,23,38,.22);
-      --display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
-      --body: 'Instrument Sans', 'Segoe UI', system-ui, sans-serif;
-      --r-xl: 36px; --r-lg: 26px; --r-md: 16px; --r-sm: 10px;
-      --wrap: 1180px;
+      --ink: #2A0710;
+      --muted: #74525B;
+      --line: #E6D3D8;
+      --accent: #D8102C;
+      --tint: #FFC2CB;
+      --up: #0A6B4B; --up-bg: #C9F2E1;
+      --down: #A50D22; --down-bg: #FFDCE1;
+
+      --red: #D8102C; --red-deep: #B00920;
+      --maroon: #4A0614; --maroon-2: #651223;
+      --yellow: #FFC83D;
+      --mint: #6FE0B7;
+      --dark: #2A0710;
+
+      --display: 'Anybody', 'Arial Black', system-ui, sans-serif;
+      --body: 'Albert Sans', 'Segoe UI', system-ui, sans-serif;
+      --wrap: 1240px;
+      --bubble: 28px 28px 28px 0;
     }
     [data-theme="dark"] {
-      --bg: #08111D;
-      --surface: #0F1A2A;
-      --surface-2: #142236;
-      --ink: #E7ECF2;
-      --muted: #93A2B6;
-      --line: #22334A;
-      --red: #FF4B5C;
-      --red-ink: #FF7380;
-      --blue: #6E97FF;
-      --passive: #4A5A70;
-      --hero: #0C1624;
-      --grid: rgba(231, 236, 242, .05);
-      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 20px 44px -20px rgba(0,0,0,.7);
+      --bg: #1B050B;
+      --band: #260911;
+      --surface: #300E18;
+      --ink: #FCEDF0;
+      --muted: #CFA5AF;
+      --line: #51222E;
+      --accent: #FF6F82;
+      --tint: #7A1F31;
+      --up: #83EBC5; --up-bg: #10402F;
+      --down: #FF9BA8; --down-bg: #5E1322;
       color-scheme: dark;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-    body {
-      margin: 0; background: var(--bg); color: var(--ink);
-      font-family: var(--body); font-size: 16px; line-height: 1.6;
-      -webkit-font-smoothing: antialiased; transition: background .3s, color .3s;
-    }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
     img { max-width: 100%; display: block; }
     a { color: inherit; }
-    h1, h2, h3 { font-family: var(--display); margin: 0; letter-spacing: -.025em; line-height: 1.08; }
-    p { margin: 0; }
-    :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
-    .wrap { width: min(100% - 40px, var(--wrap)); margin-inline: auto; }
-    .num { font-variant-numeric: tabular-nums; }
+    h1, h2, h3, p, dl, dd, ol, ul, figure { margin: 0; padding: 0; }
+    ol, ul { list-style: none; }
+    h2 { font: 800 clamp(2rem, 4.4vw, 3.6rem)/1 var(--display); font-stretch: 112%; letter-spacing: -.025em; text-wrap: balance; }
+    h3 { font: 750 clamp(1.5rem, 2.5vw, 2.1rem)/1.08 var(--display); font-stretch: 105%; letter-spacing: -.015em; text-wrap: balance; }
+    button { font: inherit; color: inherit; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+    .on-color :focus-visible, .on-color:focus-visible { outline-color: currentColor; }
+    .wrap { width: min(100% - 48px, var(--wrap)); margin-inline: auto; }
+    .sec { padding-block: clamp(72px, 9vw, 128px); }
+    .band { background: var(--band); }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-    /* ---------- Buttons ---------- */
+    /* ---------- Ikon: garis + satu bidang warna ---------- */
+    .i { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+    .f { fill: var(--tint); stroke: none; }
+    .solid { fill: currentColor; stroke: none; }
+
+    /* ---------- Tombol ---------- */
     .btn {
-      display: inline-flex; align-items: center; gap: 8px; text-decoration: none; cursor: pointer;
-      font: 600 15px/1 var(--body); padding: 14px 22px; border-radius: 999px; border: 1px solid transparent;
-      transition: transform .15s ease, background .2s, border-color .2s, color .2s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 22px;
+      font: 650 16px/1 var(--body); text-decoration: none; white-space: nowrap; cursor: pointer;
+      border: 0; border-radius: 14px; transition: background .18s, box-shadow .18s, color .18s;
     }
-    .btn:hover { transform: translateY(-1px); }
-    .btn:active { transform: translateY(1px); }
-    .btn svg { width: 16px; height: 16px; flex: none; }
-    .btn-red { background: var(--red); color: #fff; }
-    .btn-red:hover { background: var(--red-ink); }
-    .btn-ghost { border-color: var(--line); color: var(--ink); background: transparent; }
-    .btn-ghost:hover { border-color: var(--ink); }
-    .btn-light { background: #fff; color: #0E1726; }
-    .btn-light:hover { background: #E4E9F0; }
-    .btn-outline-light { border-color: rgba(255,255,255,.25); color: #fff; }
-    .btn-outline-light:hover { border-color: #fff; }
+    .btn .i { width: 21px; height: 21px; }
+    .b-red { background: var(--red); color: #fff; --tint: #FF8E9B; }
+    .b-red:hover { background: var(--red-deep); }
+    .b-white { background: #fff; color: var(--dark); --tint: #FFC2CB; }
+    .b-white:hover { background: #FFE3E7; }
+    .b-dark { background: var(--dark); color: #fff; --tint: #8E2438; }
+    .b-dark:hover { background: var(--maroon-2); }
+    .b-line { background: transparent; box-shadow: inset 0 0 0 2px currentColor; }
+    .b-line:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
 
-    /* ---------- Nav ---------- */
-    .nav {
-      position: sticky; top: 0; z-index: 50;
-      background: color-mix(in srgb, var(--bg) 84%, transparent);
-      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--line);
-    }
-    .nav-in { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; }
-    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-    .mark {
-      width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
-      background: var(--red); color: #fff; font: 800 15px var(--display); letter-spacing: -.02em;
-    }
-    .brand-name { display: block; font: 700 15px/1.2 var(--display); }
-    .brand-role { display: block; font-size: 13px; color: var(--muted); }
-    .links { display: flex; align-items: center; gap: 2px; }
-    .links a { text-decoration: none; font-size: 14px; font-weight: 500; color: var(--muted); padding: 8px 12px; border-radius: 999px; transition: color .2s, background .2s; }
-    .links a:hover { color: var(--ink); background: var(--surface); }
-    .nav-actions { display: flex; align-items: center; gap: 8px; }
-    .icon-btn {
-      width: 42px; height: 42px; border-radius: 999px; display: grid; place-items: center; cursor: pointer;
-      background: var(--surface); border: 1px solid var(--line); color: var(--ink);
-    }
-    .icon-btn svg { width: 18px; height: 18px; }
-    .icon-btn .sun { display: none; }
-    [data-theme="dark"] .icon-btn .sun { display: block; }
-    [data-theme="dark"] .icon-btn .moon { display: none; }
-    .nav .btn { padding: 11px 18px; font-size: 14px; }
-    .menu-btn { display: none; }
+    /* ---------- Navigasi ---------- */
+    .nav { position: sticky; top: 0; z-index: 50; background: var(--red); color: #fff; }
+    .nav-in { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 72px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; line-height: 1.2; }
+    .brand b { display: block; font-weight: 750; }
+    .brand small { font-size: 14px; color: #FFE3E7; }
+    .mark { width: 42px; height: 42px; flex: none; display: grid; place-items: center; background: #fff; color: var(--red); border-radius: 13px 13px 13px 0; }
+    .mark .i { stroke-width: 3; }
+    .links { display: flex; gap: 2px; }
+    .links a { padding: 9px 13px; border-radius: 10px; text-decoration: none; font-size: 15.5px; font-weight: 600; transition: background .18s; }
+    .links a:hover { background: rgba(74, 6, 20, .28); }
+    .links a.here { background: var(--maroon); }
+    .nav-act { display: flex; gap: 8px; align-items: center; }
+    .theme { width: 46px; height: 46px; display: grid; place-items: center; border: 0; border-radius: 13px; background: rgba(74, 6, 20, .28); cursor: pointer; --tint: var(--yellow); }
+    .theme:hover { background: var(--maroon); }
+    .theme .sun, [data-theme="dark"] .theme .moon { display: none; }
+    [data-theme="dark"] .theme .sun { display: block; }
+    .nav .btn { min-height: 46px; }
+    .dock { display: none; }
 
     /* ---------- Hero ---------- */
-    .hero-wrap { padding-top: 28px; }
-    .hero {
-      position: relative; overflow: hidden; isolation: isolate;
-      background: var(--hero); color: var(--hero-ink); border-radius: var(--r-xl);
-      padding: clamp(30px, 6vw, 68px) clamp(24px, 6vw, 68px) clamp(26px, 4vw, 44px);
-    }
-    .hero::before {
-      content: ""; position: absolute; inset: 0; z-index: -2;
-      background-image:
-        linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
-      background-size: 48px 48px;
-      mask-image: radial-gradient(ellipse at 25% 30%, #000 25%, transparent 75%);
-      -webkit-mask-image: radial-gradient(ellipse at 25% 30%, #000 25%, transparent 75%);
-    }
-    .trend { position: absolute; inset: auto 0 0 0; height: 70%; z-index: -1; pointer-events: none; }
-    .trend path.line { fill: none; stroke: var(--red); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-    .trend path.area { fill: url(#trendFill); }
-    .trend circle { fill: var(--red); }
-    .trend .pulse { fill: none; stroke: var(--red); stroke-width: 2; }
-    .hero-top { display: grid; grid-template-columns: 1.3fr .7fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
-    .status {
-      display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500;
-      padding: 8px 14px 8px 10px; border-radius: 999px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12);
-    }
-    .status .dot { width: 8px; height: 8px; border-radius: 50%; background: #3DDC97; box-shadow: 0 0 0 4px rgba(61,220,151,.18); }
-    .hello { margin-top: 26px; color: var(--hero-muted); font-size: 17px; }
-    .hero h1 { font-size: clamp(2.9rem, 7.6vw, 6.4rem); font-weight: 800; line-height: .92; letter-spacing: -.05em; margin-top: 8px; }
-    .hero h1 span { display: block; }
-    .hero-lead { margin-top: 24px; max-width: 52ch; color: #C9D4E2; font-size: clamp(16px, 1.6vw, 18px); }
-    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .hero { background: var(--red); color: #fff; padding-top: clamp(20px, 2vw, 28px); }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
+    .intro { container-type: inline-size; }
+    .hello { font-size: 18px; font-weight: 550; }
+    /* Tiap baris nama diatur lebar hurufnya supaya rata kiri-kanan */
+    .hero h1 { margin: 6px 0 0 -.02em; font: 850 17.6cqi/.93 var(--display); letter-spacing: -.02em; white-space: nowrap; }
+    .hero h1 span { display: block; font-stretch: var(--w); }
+    .lead { margin-top: 26px; max-width: 60ch; font-size: clamp(17px, 1.4vw, 19px); line-height: 1.55; }
+    .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
 
-    .portrait { position: relative; justify-self: end; width: min(100%, 340px); }
-    .portrait-frame {
-      position: relative; aspect-ratio: 4 / 5; border-radius: 26px; overflow: hidden;
-      background: #1A2A40; border: 1px solid rgba(255,255,255,.12);
-    }
-    .portrait-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
-    .portrait-frame::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgba(8,17,29,.88)); }
-    .portrait-cap { position: absolute; left: 20px; right: 20px; bottom: 18px; z-index: 1; }
-    .portrait-cap b { display: block; font: 700 17px var(--display); }
-    .portrait-cap small { color: #C9D4E2; font-size: 13px; }
-    .loc {
-      position: absolute; top: 22px; left: -22px; z-index: 2; transform: rotate(-3deg);
-      background: #fff; color: #0E1726; border-radius: 14px; padding: 10px 14px; box-shadow: 0 12px 30px -10px rgba(0,0,0,.5);
-      font-size: 12px; line-height: 1.3;
-    }
-    .loc b { display: block; font: 700 14px var(--display); }
+    .portrait { position: relative; justify-self: end; width: min(100%, 380px); margin-bottom: 30px; }
+    .portrait-in { aspect-ratio: 1 / 1.12; overflow: hidden; border-radius: 44px 44px 44px 0; background: var(--maroon); display: grid; place-items: center; }
+    .portrait-in > * { grid-area: 1 / 1; }
+    .portrait-in img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+    .portrait-in .init { font: 850 120px/1 var(--display); font-stretch: 130%; color: #FF8E9B; }
+    .portrait::after { content: ""; position: absolute; left: 0; top: calc(100% - 1px); width: 46px; height: 34px; background: var(--maroon); clip-path: polygon(0 0, 100% 0, 0 100%); }
+    .note { position: absolute; display: flex; align-items: center; gap: 10px; padding: 11px 16px 11px 12px; font-size: 15px; font-weight: 650; line-height: 1.25; color: var(--dark); }
+    .note small { display: block; font-size: 13px; font-weight: 500; }
+    .n-job { right: -18px; bottom: 26px; background: var(--yellow); border-radius: 16px 16px 0 16px; --tint: #fff; }
+    .n-loc { left: -34px; top: 30px; background: #fff; border-radius: 16px 16px 16px 0; --tint: #FFC2CB; }
 
-    /* Skala survei 0–10: elemen khas hero */
-    .scale-block { margin-top: clamp(34px, 5vw, 56px); padding-top: 24px; border-top: 1px solid rgba(255,255,255,.1); }
-    .scale-q { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 24px; margin-bottom: 14px; }
-    .scale-q p { color: #C9D4E2; font-size: 15px; }
-    .scale-q code { font: 600 14px var(--body); color: var(--hero-muted); }
-    .scale { display: grid; grid-template-columns: repeat(11, 1fr); gap: 6px; }
-    .scale span {
-      --c: var(--red); --t: #fff;
-      height: clamp(40px, 5vw, 56px); border-radius: 12px; display: grid; place-items: center;
-      font: 700 clamp(14px, 1.8vw, 20px) var(--display); font-variant-numeric: tabular-nums;
-      background: color-mix(in srgb, var(--c) 30%, transparent); color: var(--t);
-      border: 1px solid color-mix(in srgb, var(--c) 50%, transparent);
+    /* ---------- Pertanyaan 0–10 ---------- */
+    .ask-zone { background: linear-gradient(var(--red) 50%, var(--bg) 50%); padding-top: clamp(26px, 2.6vw, 36px); }
+    .ask { background: var(--maroon); color: #fff; border-radius: 28px; padding: clamp(22px, 3vw, 36px); }
+    .ask-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 8px 32px; }
+    .ask h2 { font-size: clamp(1.3rem, 2.3vw, 1.9rem); line-height: 1.12; font-stretch: 100%; font-weight: 750; letter-spacing: -.01em; max-width: 25em; }
+    .ask-top p { font-size: 15.5px; color: #FFD3DA; max-width: 40ch; }
+    @media (min-width: 901px) { .ask-top { flex-wrap: nowrap; } .ask-top p { flex: 0 0 38ch; } }
+    .scale { display: grid; grid-template-columns: repeat(11, 1fr); gap: 6px; margin-top: 22px; }
+    .scale button {
+      height: clamp(52px, 6vw, 76px); padding: 0; border: 0; cursor: pointer; border-radius: 12px;
+      background: var(--c); color: var(--t); font: 800 clamp(17px, 2.5vw, 32px)/1 var(--display);
+      font-stretch: calc(60% + var(--n) * 8%); transition: box-shadow .15s, opacity .2s;
     }
-    .scale .pa { --c: #8A97A8; }
-    .scale .pr { --c: #2F6BFF; background: var(--c); }
-    .scale-legend { display: grid; grid-template-columns: 7fr 2fr 2fr; gap: 6px; margin-top: 10px; font-size: 13px; color: var(--hero-muted); }
-    .scale-legend span { padding-top: 8px; border-top: 2px solid; }
-    .scale-legend .l-d { border-color: color-mix(in srgb, var(--red) 70%, transparent); }
-    .scale-legend .l-p { border-color: #8A97A8; }
-    .scale-legend .l-r { border-color: #2F6BFF; color: #fff; }
+    .scale .d { --c: #8C2236; --t: #fff; }
+    .scale .p { --c: var(--yellow); --t: var(--dark); }
+    .scale .r { --c: var(--mint); --t: var(--dark); }
+    .scale button:hover { box-shadow: 0 0 0 3px #fff; }
+    .scale.picked button { opacity: .5; }
+    .scale.picked button[aria-pressed="true"] { opacity: 1; box-shadow: 0 0 0 4px var(--maroon), 0 0 0 7px #fff; }
+    .legend { display: grid; grid-template-columns: 7fr 2fr 2fr; gap: 6px; margin-top: 12px; font-size: 15px; }
+    .legend span { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+    .legend .i { width: 22px; height: 22px; }
+    .answer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px 28px; margin-top: 22px; padding-top: 20px; border-top: 1px solid #7B2A3B; min-height: 78px; }
+    .answer p { max-width: 66ch; }
+    .answer code { font: 650 16px var(--body); color: #FFD3DA; }
+    .answer .btn { min-height: 46px; }
 
-    /* ---------- Sections ---------- */
-    main { display: flex; flex-direction: column; gap: clamp(72px, 10vw, 120px); padding: clamp(72px, 9vw, 110px) 0 0; }
-    .sec-head { display: grid; grid-template-columns: 1fr minmax(0, 46ch); align-items: end; gap: 16px 40px; margin-bottom: 34px; }
-    .sec-head h2 { font-size: clamp(2rem, 4.2vw, 3.2rem); font-weight: 800; max-width: 17ch; }
-    .sec-head p { color: var(--muted); }
-    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow); }
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tag { font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); color: var(--ink); }
+    /* ---------- Kepala bagian ---------- */
+    .head { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px 64px; align-items: end; margin-bottom: clamp(36px, 5vw, 60px); }
+    .head p { color: var(--muted); font-size: 18px; max-width: 52ch; }
 
-    /* ---------- Alur projects ---------- */
-    .flow { list-style: none; margin: 0 0 22px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; counter-reset: step; }
-    .flow a {
-      position: relative; display: flex; align-items: center; gap: 14px; height: 100%; text-decoration: none;
-      padding: 16px 18px; border-radius: var(--r-md); border: 1px dashed var(--line); transition: border-color .2s, background .2s;
-    }
-    .flow a:hover { border-style: solid; border-color: var(--ink); background: var(--surface); }
-    .flow .n {
-      flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
-      background: var(--ink); color: var(--bg); font: 700 15px var(--display);
-    }
-    .flow li:last-child .n { background: var(--red); color: #fff; }
-    .flow b { display: block; font: 700 16px/1.2 var(--display); }
-    .flow small { display: block; color: var(--muted); font-size: 13px; line-height: 1.4; margin-top: 2px; }
+    /* ---------- Alur ---------- */
+    .flow { display: grid; grid-template-columns: repeat(3, 1fr); border: 2px solid var(--ink); border-radius: 20px; overflow: hidden; margin-bottom: clamp(48px, 7vw, 88px); }
+    .flow a { position: relative; display: flex; align-items: center; gap: 16px; height: 100%; padding: 18px 24px 18px 44px; text-decoration: none; line-height: 1.3; transition: background .18s; }
+    .flow li:first-child a { padding-left: 24px; }
+    .flow a:hover { background: var(--band); }
+    .flow li:not(:last-child) a::after { content: ""; position: absolute; z-index: 1; right: -12px; top: 50%; width: 24px; height: 24px; transform: translateY(-50%) rotate(45deg); background: var(--bg); border: 2px solid var(--ink); border-left: 0; border-bottom: 0; }
+    .flow .i { width: 40px; height: 40px; stroke-width: 1.4; }
+    .flow b { display: block; font-size: 18px; }
+    .flow small { font-size: 15px; color: var(--muted); }
 
-    /* ---------- Projects ---------- */
-    .projects { display: grid; gap: 22px; }
-    .project { display: grid; grid-template-columns: 1.1fr .9fr; overflow: hidden; }
-    .project-body { padding: clamp(26px, 4vw, 44px); display: flex; flex-direction: column; gap: 18px; }
-    .project-step { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--muted); font-weight: 500; }
-    .project-step .n {
-      width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
-      border: 1.5px solid var(--ink); color: var(--ink); font: 700 14px var(--display);
-    }
-    .project.is-new .project-step .n { background: var(--red); border-color: var(--red); color: #fff; }
-    .new-pill { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--red) 12%, transparent); color: var(--red-ink); }
-    .project h3 { font-size: clamp(1.55rem, 2.7vw, 2.2rem); font-weight: 700; }
-    .project-body > p { color: var(--muted); max-width: 58ch; }
-    .project-body > p strong { color: var(--ink); font-weight: 600; }
-    .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .fact { padding: 15px 17px; border-radius: var(--r-md); background: var(--surface-2); border: 1px solid var(--line); }
-    .fact b { display: block; font: 700 15px var(--display); margin-bottom: 4px; }
-    .fact span { font-size: 14px; color: var(--muted); line-height: 1.5; display: block; }
-    .project-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: auto; padding-top: 6px; }
-    .url { font-size: 13px; color: var(--muted); }
-    .project-visual {
-      position: relative; background: var(--surface-2); border-left: 1px solid var(--line);
-      display: grid; place-items: center; padding: 32px; min-height: 300px; overflow: hidden;
-    }
-    .project-visual::before {
-      content: ""; position: absolute; inset: 0;
-      background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-      background-size: 24px 24px;
-    }
-    .project-visual > * { position: relative; }
-    .project.flip .project-visual { order: -1; border-left: 0; border-right: 1px solid var(--line); }
-    .visual-note { position: absolute; right: 16px; bottom: 12px; font-size: 12px; color: var(--muted); }
+    /* ---------- Proyek ---------- */
+    .proj { display: grid; grid-template-columns: 1fr 1.12fr; gap: clamp(32px, 5vw, 76px); align-items: center; }
+    .proj + .proj { margin-top: clamp(64px, 9vw, 112px); }
+    .title { display: flex; align-items: flex-start; gap: 18px; }
+    .step { flex: none; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 16px 16px 16px 0; background: var(--red); color: #fff; font: 850 26px/1 var(--display); }
+    .title h3 { padding-top: 5px; }
+    .desc { margin-top: 18px; max-width: 58ch; }
+    .proj .desc { color: var(--muted); }
+    .desc strong { font-weight: 700; color: var(--ink); }
+    .facts { display: grid; gap: 18px; margin-top: 26px; }
+    .facts li { display: flex; gap: 14px; line-height: 1.5; }
+    .facts .i { width: 32px; height: 32px; margin-top: 2px; stroke-width: 1.5; }
+    .facts b { display: block; font-weight: 700; }
+    .facts span { font-size: 16px; color: var(--muted); }
+    .stack { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 26px; font-size: 15px; font-weight: 600; }
+    .stack li { display: flex; align-items: center; gap: 7px; }
+    .stack .i { width: 20px; height: 20px; }
+    .proj .btn { margin-top: 26px; }
 
-    /* Cleansing illustration */
-    .clean { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: center; width: min(100%, 340px); }
-    .rows { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px; display: grid; gap: 7px; box-shadow: var(--shadow); }
-    .rows small { font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 2px; }
-    .rows span { height: 10px; border-radius: 4px; background: var(--line); }
-    .rows.messy span:nth-child(2) { width: 70%; }
-    .rows.messy span:nth-child(3) { width: 95%; background: color-mix(in srgb, var(--red) 55%, transparent); }
-    .rows.messy span:nth-child(4) { width: 40%; margin-left: 30%; }
-    .rows.messy span:nth-child(5) { width: 95%; background: color-mix(in srgb, var(--red) 55%, transparent); }
-    .rows.messy span:nth-child(6) { width: 60%; }
-    .rows.tidy span { background: color-mix(in srgb, var(--blue) 45%, transparent); }
-    .arrow { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--bg); }
-    .arrow svg { width: 16px; height: 16px; }
+    .demo { border-radius: 28px; padding: clamp(18px, 2.6vw, 32px); }
+    .demo-top { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; margin-bottom: 18px; }
+    .demo-top b { font-size: 18px; }
+    .small { font-size: 14px; line-height: 1.45; }
 
-    /* Pivot heatmap illustration */
-    .pivot { width: min(100%, 320px); background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; box-shadow: var(--shadow); }
-    .pivot-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 13px; font-weight: 600; }
-    .pivot-head i { font-style: normal; font-size: 12px; color: var(--muted); font-weight: 500; }
-    .pivot-grid { display: grid; grid-template-columns: 74px repeat(4, 1fr); gap: 5px; font-size: 11px; color: var(--muted); align-items: center; }
-    .pivot-grid .c { height: 24px; border-radius: 5px; }
-    .pivot-grid .rl { font-weight: 600; color: var(--ink); }
-    .h1 { background: color-mix(in srgb, var(--red) 85%, transparent); }
-    .h2 { background: color-mix(in srgb, var(--red) 55%, transparent); }
-    .h3 { background: color-mix(in srgb, var(--red) 30%, transparent); }
-    .h4 { background: color-mix(in srgb, var(--blue) 30%, transparent); }
-    .h5 { background: color-mix(in srgb, var(--blue) 60%, transparent); }
+    /* Demo 1: bersihkan */
+    .d-clean { background: var(--band); }
+    .d-clean .btn { margin: 0; min-height: 46px; }
+    .sheet { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; min-height: 294px; }
+    .sheet table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    .sheet th { text-align: left; font-size: 14px; font-weight: 650; color: var(--muted); padding: 11px 16px; }
+    .sheet td { height: 50px; padding: 0 16px; border-top: 1px solid var(--line); font-size: 16px; }
+    .sheet th:last-child, .sheet td:last-child { text-align: right; }
+    .sheet:not(.tidy) td.bad { background: var(--down-bg); color: var(--down); }
+    .sheet.tidy .dup { display: none; }
+    .sheet.tidy td { background: var(--up-bg); color: var(--up); font-weight: 600; animation: ok 1.3s .3s forwards; }
+    @keyframes ok { to { background: transparent; color: var(--ink); } }
+    .d-clean .small { margin-top: 14px; color: var(--muted); }
 
-    /* Report per channel illustration (interaktif) */
-    .report { width: min(100%, 360px); background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; box-shadow: var(--shadow); }
-    .report-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
-    .report-head b { font-size: 13px; }
-    .seg { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); }
-    .seg button {
-      appearance: none; border: 0; cursor: pointer; font: 600 12px var(--body); color: var(--muted);
-      padding: 6px 11px; border-radius: 999px; background: transparent; transition: background .2s, color .2s;
-    }
-    .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
-    .report-segs { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
-    .report-segs span { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 6px; background: var(--surface-2); color: var(--muted); border: 1px solid var(--line); }
-    .report table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
-    .report th { text-align: left; font-size: 11px; font-weight: 600; color: var(--muted); padding: 0 0 8px; }
-    .report th:not(:first-child), .report td:not(:first-child) { text-align: right; }
-    .report td { padding: 8px 0; border-top: 1px solid var(--line); }
-    .report td:first-child { font-weight: 600; }
-    .chip { display: inline-block; min-width: 52px; text-align: center; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
-    .chip.up { background: color-mix(in srgb, var(--blue) 14%, transparent); color: var(--blue); }
-    .chip.down { background: color-mix(in srgb, var(--red) 14%, transparent); color: var(--red-ink); }
-    .report td.val { transition: opacity .2s; }
-    .report.swap td.val { opacity: .2; }
+    /* Demo 2: kalkulator */
+    .p-calc { grid-template-columns: 1.12fr 1fr; }
+    .p-calc .demo { order: -1; background: var(--yellow); color: var(--dark); --tint: #fff; }
+    .score { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
+    .score output { font: 850 clamp(76px, 10vw, 136px)/.8 var(--display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+    .score p { font-size: 15.5px; line-height: 1.4; max-width: 22ch; }
+    .bar { display: flex; gap: 3px; height: 34px; margin: 26px 0 20px; }
+    .bar i { min-width: 3px; border-radius: 5px; }
+    .bar i:first-child { border-radius: 10px 5px 5px 10px; } .bar i:last-child { border-radius: 5px 10px 10px 5px; }
+    .rng { display: grid; grid-template-columns: 26px 88px 1fr 88px; align-items: center; gap: 12px; padding: 8px 0; font-weight: 650; font-size: 16px; }
+    .rng output { text-align: right; font-variant-numeric: tabular-nums; font-weight: 500; }
+    .rng input { width: 100%; height: 28px; margin: 0; accent-color: var(--dark); cursor: pointer; }
+    .d2 .small { margin-top: 10px; }
 
-    /* ---------- Power BI viewer ---------- */
-    .bi { overflow: hidden; }
-    .bi-meta { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); margin: 0; }
-    .bi-meta div { padding: 20px 26px; border-right: 1px solid var(--line); }
-    .bi-meta div:last-child { border-right: 0; }
-    .bi-meta dt { font-size: 13px; color: var(--muted); }
-    .bi-meta dd { margin: 4px 0 0; font: 700 16px var(--display); }
-    .bi-tabs { display: flex; gap: 6px; padding: 18px 22px 0; flex-wrap: wrap; }
-    .bi-tab {
-      appearance: none; cursor: pointer; font: 600 14px var(--body); color: var(--muted);
-      padding: 11px 18px; border-radius: 999px; border: 1px solid var(--line); background: transparent; transition: all .2s;
-    }
-    .bi-tab:hover { color: var(--ink); }
-    .bi-tab[aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-    .bi-panel { padding: 22px; }
-    .bi-panel[hidden] { display: none; }
-    .bi-info { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px 28px; margin-bottom: 18px; }
-    .bi-info h3 { font-size: clamp(1.3rem, 2.2vw, 1.7rem); font-weight: 700; }
-    .bi-info p { color: var(--muted); margin-top: 8px; max-width: 64ch; }
-    .badges { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
-    .badge { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
-    .badge.cx { background: color-mix(in srgb, var(--red) 12%, transparent); color: var(--red-ink); }
-    .badge.pub { background: color-mix(in srgb, #1FA971 15%, transparent); color: #158457; }
-    .badge.int { background: color-mix(in srgb, var(--blue) 14%, transparent); color: var(--blue); }
-    [data-theme="dark"] .badge.pub { color: #4FD69C; }
-    .frame { border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--line); background: var(--surface-2); }
-    .frame-bar { display: flex; align-items: center; gap: 7px; padding: 11px 14px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
-    .frame-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
-    .frame-bar span { margin-left: 8px; }
-    .frame iframe { display: block; width: 100%; height: clamp(420px, 62vw, 700px); border: 0; }
-    .shot { display: block; overflow-x: auto; cursor: zoom-in; }
+    /* Demo 3: laporan */
+    .p-rep { grid-template-columns: 1fr; gap: 36px; background: var(--maroon); color: #fff; border-radius: 36px; padding: clamp(24px, 4.6vw, 64px); --tint: #A92B42; --muted: #FFD3DA; --ink: #fff; --line: #7B2A3B; }
+    .rep-top { display: grid; grid-template-columns: 1fr 1.12fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+    .new { display: inline-block; vertical-align: middle; margin-left: 8px; padding: 5px 11px; border-radius: 10px 10px 10px 0; background: var(--mint); color: var(--dark); font: 700 15px/1.2 var(--body); letter-spacing: 0; }
+    .p-rep .demo { background: #fff; color: var(--dark); --ink: var(--dark); --muted: #74525B; --line: #E6D3D8; --up: #0A6B4B; --up-bg: #C9F2E1; --down: #A50D22; --down-bg: #FFDCE1; }
+    .seg { display: inline-flex; padding: 4px; border-radius: 13px; background: #F8EEF0; }
+    .seg button { min-height: 40px; padding: 0 15px; border: 0; border-radius: 10px; background: transparent; font-size: 15px; font-weight: 650; cursor: pointer; color: #74525B; }
+    .seg button[aria-pressed="true"] { background: var(--dark); color: #fff; }
+    .rep { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    .rep th { text-align: left; font-size: 14px; font-weight: 650; color: var(--muted); padding-bottom: 8px; }
+    .rep th:last-child, .rep td:last-child { text-align: right; }
+    .rep td { height: 54px; border-top: 1px solid var(--line); font-size: 16px; }
+    .rep td:first-child { font-weight: 650; padding-right: 12px; }
+    .rep th:nth-child(2) { width: 44%; }
+    .rep .who { display: flex; align-items: center; gap: 10px; --tint: #FFC2CB; }
+    .meter { display: grid; grid-template-columns: 44px 1fr; align-items: center; gap: 10px; padding-right: 14px; }
+    .meter i { height: 12px; border-radius: 4px; background: var(--red); width: var(--v); transition: width .45s cubic-bezier(.2,.7,.2,1); }
+    .chip { display: inline-block; min-width: 58px; text-align: center; padding: 3px 8px; border-radius: 8px; font-size: 15px; font-weight: 650; }
+    .chip.up { background: var(--up-bg); color: var(--up); } .chip.down { background: var(--down-bg); color: var(--down); }
+    .p-rep .small { margin-top: 12px; color: var(--muted); }
+    .p-rep .facts { grid-template-columns: repeat(4, 1fr); gap: 28px; margin: 0; padding-top: 34px; border-top: 1px solid var(--line); }
+    .p-rep .facts li { flex-direction: column; gap: 10px; }
+
+    /* ---------- Power BI ---------- */
+    .meta { display: flex; flex-wrap: wrap; gap: 18px 48px; margin-bottom: 40px; }
+    .meta div { display: flex; align-items: center; gap: 12px; line-height: 1.3; }
+    .meta .i { width: 34px; height: 34px; stroke-width: 1.5; }
+    .meta dt { font-size: 14.5px; color: var(--muted); }
+    .meta dd { font-weight: 700; }
+    .tabs { display: flex; gap: 6px; padding-left: 20px; }
+    .tab { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 22px; border: 0; border-radius: 16px 16px 0 0; cursor: pointer; background: color-mix(in srgb, var(--maroon) 14%, var(--band)); font-weight: 650; font-size: 16px; text-align: left; line-height: 1.2; }
+    .tab[aria-selected="true"] { background: var(--maroon); color: #fff; --tint: #A92B42; }
+    [data-theme="dark"] .tab { background: #3B1420; } [data-theme="dark"] .tab[aria-selected="true"] { background: #651223; }
+    .view { background: var(--maroon); color: #fff; border-radius: 24px; padding: clamp(16px, 2.4vw, 32px); --tint: #A92B42; }
+    [data-theme="dark"] .view { background: #651223; }
+    .view[hidden] { display: none; }
+    .view-top { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 20px 40px; margin-bottom: 24px; }
+    .view-top p { margin-top: 10px; max-width: 68ch; color: #FFE3E7; }
+    .access { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; margin-top: 12px; }
+    .access .i { width: 22px; height: 22px; }
+    .screen { border-radius: 12px; overflow: hidden; background: #F3EAEC; }
+    .screen iframe { display: block; width: 100%; height: clamp(440px, 60vw, 720px); border: 0; }
+    .shot { display: block; color: var(--dark); overflow-x: auto; cursor: zoom-in; }
     .shot img { width: 100%; min-width: 640px; height: auto; }
 
     /* ---------- CV ---------- */
-    .cv { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(24px, 4vw, 48px); padding: clamp(26px, 4vw, 44px); align-items: center; }
-    .cv h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; }
-    .cv p { color: var(--muted); margin-top: 16px; max-width: 46ch; }
-    .cv .hero-cta { margin-top: 26px; }
-    .cv-preview { height: clamp(340px, 42vw, 440px); border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--line); background: var(--surface-2); }
-    .cv-preview iframe { width: 100%; height: 100%; border: 0; }
+    .cv { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 6vw, 96px); align-items: center; }
+    .cv > div > p { margin-top: 18px; color: var(--muted); font-size: 18px; max-width: 48ch; }
+    .track { margin-top: 32px; }
+    .track li { position: relative; display: flex; gap: 18px; padding-bottom: 26px; line-height: 1.4; }
+    .track li:not(:last-child)::before { content: ""; position: absolute; left: 25px; top: 52px; bottom: 0; width: 2px; background: var(--line); }
+    .badge { flex: none; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 16px; background: var(--band); }
+    .badge .i { width: 30px; height: 30px; stroke-width: 1.5; }
+    .track b { display: block; font-size: 18px; } .track span { color: var(--muted); font-size: 16px; }
+    .cv .acts { margin-top: 8px; }
+    .paper { position: relative; padding: 0 0 22px 22px; }
+    .paper::before { content: ""; position: absolute; inset: 22px 22px 0 0; border-radius: 20px; background: var(--red); }
+    .paper iframe { position: relative; display: block; width: 100%; height: clamp(440px, 46vw, 600px); border: 1px solid var(--line); border-radius: 20px; background: var(--band); }
 
-    /* ---------- Travel ---------- */
-    .trips { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 18px; }
-    .trip { position: relative; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 4 / 5; background: var(--surface-2); color: #fff; margin: 0; }
-    .trip:first-child { aspect-ratio: auto; }
-    .trip img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
-    .trip:hover img { transform: scale(1.05); }
-    .trip::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgba(8,17,29,.88)); }
-    .trip-cap { position: absolute; left: 22px; right: 22px; bottom: 22px; z-index: 1; }
-    .trip-cap small { display: inline-block; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.16); backdrop-filter: blur(6px); margin-bottom: 10px; }
-    .trip-cap h3 { font-size: 1.7rem; font-weight: 800; }
-    .trip-cap p { color: #D5DEEA; font-size: 14px; margin-top: 4px; }
+    /* ---------- Perjalanan ---------- */
+    .trips { display: flex; gap: 12px; height: clamp(420px, 46vw, 580px); }
+    .trip { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border: 0; padding: 0; text-align: left; border-radius: 24px; background: var(--maroon); color: #fff; cursor: pointer; transition: flex-grow .5s cubic-bezier(.2,.7,.2,1); }
+    .trip.open { flex-grow: 2.6; cursor: default; }
+    .trip img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .trip::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgba(42, 7, 16, .92)); }
+    .cap { position: absolute; z-index: 1; left: 24px; right: 20px; bottom: 22px; display: block; --tint: var(--red); }
+    .cap .i { width: 36px; height: 36px; stroke-width: 1.5; }
+    .cap b { display: block; margin-top: 8px; font: 800 clamp(1.4rem, 2.3vw, 2.1rem)/1 var(--display); font-stretch: 95%; }
+    .cap span { display: block; margin-top: 8px; font-size: 16px; font-weight: 550; line-height: 1.4; }
 
     /* ---------- Skills ---------- */
-    .skills { display: grid; grid-template-columns: repeat(4, 1fr); }
-    .skill { padding: 30px 26px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 18px; }
-    .skill:last-child { border-right: 0; }
-    .skill-ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--surface-2); border: 1px solid var(--line); color: var(--red); }
-    .skill-ico svg { width: 22px; height: 22px; }
-    .skill h3 { font-size: 1.15rem; font-weight: 700; }
+    .skill { display: grid; grid-template-columns: 1fr 1.7fr; gap: 20px 48px; align-items: center; padding: 30px 0; border-top: 2px solid var(--ink); }
+    .skill:last-child { border-bottom: 2px solid var(--ink); }
+    .skill h3 { display: flex; align-items: center; gap: 18px; font-size: clamp(1.25rem, 1.9vw, 1.6rem); }
+    .skill h3 .i { width: 56px; height: 56px; stroke-width: 1.2; }
+    .skill ul { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 28px; }
+    .skill li { display: flex; align-items: center; gap: 12px; font-weight: 600; line-height: 1.3; }
+    .skill li .i { width: 28px; height: 28px; stroke-width: 1.6; }
 
     /* ---------- Kontak ---------- */
-    .contact {
-      position: relative; overflow: hidden; isolation: isolate;
-      background: var(--hero); color: var(--hero-ink); border-radius: var(--r-xl);
-      border: 1px solid rgba(255,255,255,.08);
-      padding: clamp(32px, 6vw, 72px);
-      display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(28px, 5vw, 56px); align-items: center;
-    }
-    .contact-trend { position: absolute; inset: auto 0 0 0; height: 60%; z-index: -1; pointer-events: none; }
-    .contact-trend path { fill: none; stroke: var(--red); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; opacity: .45; }
-    .contact-trend circle { fill: var(--red); }
-    .contact h2 { font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 800; letter-spacing: -.04em; line-height: .98; max-width: 12ch; }
-    .contact-lead { color: var(--hero-muted); margin-top: 18px; max-width: 42ch; }
-    .avail { display: inline-flex; align-items: center; gap: 10px; margin-top: 24px; font-size: 14px; color: #C9D4E2; }
-    .avail .dot { width: 8px; height: 8px; border-radius: 50%; background: #3DDC97; box-shadow: 0 0 0 4px rgba(61,220,151,.18); }
-    .contact-list { display: grid; gap: 12px; }
-    .c-item {
-      display: flex; align-items: center; gap: 16px; padding: 18px 20px; border-radius: 20px; text-decoration: none; color: #fff;
-      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
-      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-      transition: border-color .2s, background .2s;
-    }
-    a.c-item:hover { border-color: rgba(255,255,255,.4); background: rgba(255,255,255,.09); }
-    .c-ico { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: rgba(255,255,255,.08); color: #fff; }
-    .c-ico svg { width: 20px; height: 20px; }
-    .c-item.primary .c-ico { background: var(--red); }
-    .c-ico.wa { background: #25D366; }
-    .c-text { flex: 1; min-width: 0; }
-    .c-text small { display: block; font-size: 13px; color: var(--hero-muted); }
-    .c-text b { display: block; font: 700 clamp(15px, 1.8vw, 18px) var(--display); overflow-wrap: anywhere; }
-    .c-go { flex: none; width: 18px; height: 18px; color: var(--hero-muted); }
-    .copy-btn {
-      flex: none; appearance: none; cursor: pointer; font: 600 13px var(--body); padding: 9px 14px; border-radius: 999px;
-      border: 1px solid rgba(255,255,255,.25); background: transparent; color: #fff; transition: all .2s;
-    }
-    .copy-btn:hover { border-color: #fff; }
-    .copy-btn.done { background: #3DDC97; border-color: #3DDC97; color: #0E1726; }
+    .contact { background: var(--mint); color: var(--dark); --tint: #fff; }
+    .contact h2 { font-size: clamp(2.7rem, 9.6vw, 8.4rem); line-height: 1; font-weight: 850; font-stretch: 100%; }
+    .c-row { display: grid; grid-template-columns: 1fr 1.2fr; gap: 36px 72px; margin-top: clamp(32px, 5vw, 60px); align-items: start; }
+    .c-row > div > p { font-size: 19px; max-width: 42ch; }
+    .open-to { display: flex; align-items: center; gap: 14px; margin-top: 24px; font-weight: 650; line-height: 1.4; }
+    .open-to .i { width: 40px; height: 40px; stroke-width: 1.4; }
+    .c-list li { display: flex; align-items: center; gap: 12px; border-top: 2px solid var(--dark); }
+    .c-list li:last-child { border-bottom: 2px solid var(--dark); }
+    .c-list a { flex: 1; min-width: 0; display: flex; align-items: center; gap: 18px; padding: 17px 0; text-decoration: none; line-height: 1.3; }
+    .c-list .i { width: 34px; height: 34px; stroke-width: 1.5; }
+    .c-list small { display: block; font-size: 15px; }
+    .c-list b { font-size: clamp(17px, 1.9vw, 21px); overflow-wrap: anywhere; }
+    .c-list a:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+    .c-list a > .go { width: 24px; height: 24px; margin-left: auto; stroke-width: 2; }
+    .c-list .btn { min-height: 44px; padding: 0 16px; font-size: 15px; }
+    .c-list .btn .i { width: 20px; height: 20px; }
+    footer { background: var(--mint); color: var(--dark); padding-bottom: 32px; font-size: 15px; }
+    .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; }
 
-    footer { padding: 28px 0 40px; }
-    .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--muted); }
-    .foot a { color: var(--ink); text-decoration: none; font-weight: 500; }
-    .foot a:hover { color: var(--red-ink); }
-
-    /* ---------- Satu momen animasi: skala 0–10 menyala saat halaman dibuka ---------- */
+    /* ---------- Gerak: huruf nama melebar sekali saat dibuka ---------- */
     @media (prefers-reduced-motion: no-preference) {
-      .trend path.line { stroke-dasharray: 1800; stroke-dashoffset: 1800; animation: draw 2.2s .25s cubic-bezier(.6,.05,.25,1) forwards; }
-      .trend path.area { opacity: 0; animation: fade 1s 1.6s ease-out forwards; }
-      .trend circle { opacity: 0; animation: fade .4s 2.3s forwards; }
-      .trend .pulse { transform-box: fill-box; transform-origin: center; animation: fade .4s 2.3s forwards, pulse 2.4s 2.5s ease-out infinite; }
-      @keyframes draw { to { stroke-dashoffset: 0; } }
-      @keyframes fade { to { opacity: 1; } }
-      @keyframes pulse { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(3.2); opacity: 0; } }
-      .hero h1 span { opacity: 0; transform: translateY(18px); animation: rise .8s cubic-bezier(.2,.7,.2,1) forwards; }
-      .hero h1 span:nth-child(2) { animation-delay: .08s; }
-      .hero h1 span:nth-child(3) { animation-delay: .16s; }
-      .scale span { animation: lit .45s calc(var(--i) * 70ms + .5s) both cubic-bezier(.2,.7,.2,1); }
-      .scale .pr:last-child { animation: lit .45s calc(var(--i) * 70ms + .5s) both cubic-bezier(.2,.7,.2,1), ring 2.6s 1.8s ease-out infinite; }
-      @keyframes rise { to { opacity: 1; transform: none; } }
-      @keyframes lit {
-        from { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.1); color: var(--hero-muted); transform: translateY(6px); }
-      }
-      @keyframes ring {
-        0% { box-shadow: 0 0 0 0 rgba(47,107,255,.55); }
-        70%, 100% { box-shadow: 0 0 0 12px rgba(47,107,255,0); }
-      }
+      .hero h1 span { animation: widen 1s .1s cubic-bezier(.2,.8,.2,1) backwards; }
+      @keyframes widen { from { font-stretch: 50%; } }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+      .sheet.tidy td { animation-duration: .01s; }
     }
 
-    /* ---------- Responsive ---------- */
-    @media (max-width: 1020px) {
-      .links { display: none; }
-      .links.open {
-        display: flex; flex-direction: column; align-items: stretch; position: absolute; top: 72px; left: 0; right: 0;
-        background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 10px; box-shadow: var(--shadow);
-      }
-      .links.open a { padding: 12px 14px; }
-      .menu-btn { display: grid; }
-      .skills { grid-template-columns: 1fr 1fr; }
-      .skill:nth-child(2) { border-right: 0; }
-      .skill:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
-      .bi-meta { grid-template-columns: 1fr 1fr; }
-      .bi-meta div:nth-child(2) { border-right: 0; }
-      .bi-meta div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    /* ---------- Responsif ---------- */
+    @media (max-width: 1080px) {
+      .nav .btn { display: none; }
+      .links a { padding: 9px 10px; }
+      .p-rep .facts { grid-template-columns: 1fr 1fr; }
     }
-    @media (max-width: 860px) {
-      .hero-top { grid-template-columns: 1fr; }
-      .portrait { justify-self: center; width: min(100%, 300px); }
-      .sec-head { grid-template-columns: 1fr; }
+    @media (max-width: 900px) {
+      html { scroll-padding-top: 76px; }
+      footer { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+      .links { display: none; }
+      .nav-in { min-height: 64px; }
+      .dock { position: fixed; z-index: 60; inset: auto 0 0; display: grid; grid-template-columns: repeat(6, 1fr); padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); }
+      .dock a { display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 54px; border-radius: 12px; text-decoration: none; font-size: 12px; font-weight: 600; line-height: 1.2; }
+      .dock a.here { background: var(--red); color: #fff; --tint: #FF8E9B; }
+      .hero-grid, .head, .proj, .p-calc, .rep-top, .cv, .c-row { grid-template-columns: minmax(0, 1fr); }
+      .p-calc .demo { order: 0; }
+      .portrait { justify-self: center; width: min(78%, 330px); }
       .flow { grid-template-columns: 1fr; }
-      .project { grid-template-columns: 1fr; }
-      .project-visual, .project.flip .project-visual { order: 0; border-left: 0; border-right: 0; border-top: 1px solid var(--line); min-height: 260px; }
-      .cv { grid-template-columns: 1fr; }
-      .contact { grid-template-columns: 1fr; }
-      .trips { grid-template-columns: 1fr; }
-      .trip, .trip:first-child { aspect-ratio: 16 / 11; }
+      .flow a, .flow li:first-child a { padding: 16px 20px; }
+      .flow li + li { border-top: 2px solid var(--ink); }
+      .flow li:not(:last-child) a::after { right: auto; left: 28px; top: auto; bottom: -13px; transform: rotate(135deg); }
+      .trips { flex-direction: column; height: 760px; }
+      .skill { grid-template-columns: 1fr; }
     }
     @media (max-width: 560px) {
-      .brand-role, .nav .btn { display: none; }
-      .hero, .contact { border-radius: 26px; }
-      .scale { gap: 3px; }
-      .scale span { border-radius: 7px; }
-      .scale-legend { font-size: 11px; gap: 3px; }
-      .facts { grid-template-columns: 1fr; }
-      .skills { grid-template-columns: 1fr; }
-      .skill { border-right: 0 !important; border-bottom: 1px solid var(--line); }
-      .skill:last-child { border-bottom: 0; }
-      .loc { left: -8px; }
-      .c-item { flex-wrap: wrap; }
-      .project-visual { padding: 22px 16px 36px; }
+      .wrap { width: calc(100% - 36px); }
+      .acts .btn { flex: 1 1 100%; }
+      .ask { border-radius: 22px; }
+      .scale { grid-template-columns: repeat(12, 1fr); }
+      .scale button { grid-column: span 3; }
+      .scale button:nth-child(n+5):nth-child(-n+7) { grid-column: span 4; }
+      .legend { grid-template-columns: 1fr; }
+      .n-loc { left: -28px; } .n-job { right: -28px; }
+      .rng { grid-template-columns: 24px 78px 1fr 40px; gap: 8px; }
+      .rng .pct { display: none; }
+      .sheet th, .sheet td { padding-inline: 11px; }
+      .sheet td, .rep td { font-size: 15px; }
+      .rep .who .i { display: none; }
+      .meter { grid-template-columns: 40px 1fr; gap: 6px; padding-right: 8px; }
+      .p-rep { margin-inline: -8px; border-radius: 26px; }
+      .p-rep .demo { margin-inline: -8px; }
+      .p-rep .facts { grid-template-columns: 1fr; }
+      .p-rep .facts li { flex-direction: row; }
+      .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 12px; }
+      .tabs { padding: 0; } .tab { flex: 1; padding: 10px 12px; font-size: 15px; }
+      .paper { display: none; }
+      .skill ul { grid-template-columns: 1fr; }
+      .c-list a { gap: 12px; }
+      .c-list .i { width: 28px; height: 28px; }
+      .c-list b { font-size: 16px; }
+      .c-list .btn { padding: 0 12px; }
+      .c-list .btn .i { display: none; }
     }
   </style>
 </head>
 
 <body>
+  <!-- ============ IKON ============ -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="logo" viewBox="0 0 24 24"><path d="M5 19v-6M12 19V5M19 19v-9"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path class="f" d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.500 10.500z"/><path d="M20 14.500A8.500 8.500 0 019.500 4a8.500 8.500 0 1010.500 10.500zM17 4v4M15 6h4"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle class="f" cx="12" cy="12" r="4.500"/><circle cx="12" cy="12" r="4.500"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.400 1.400M17.600 17.600L19 19M5 19l1.400-1.400M17.600 6.400L19 5"/></symbol>
+    <symbol id="chat" viewBox="0 0 24 24"><path class="f" d="M4 20V8a4 4 0 014-4h8a4 4 0 014 4v4a4 4 0 01-4 4H8z"/><path d="M4 20V8a4 4 0 014-4h8a4 4 0 014 4v4a4 4 0 01-4 4H8zM8.500 8.500h7M8.500 11.800h4"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path class="f" d="M4 15h16v3a3 3 0 01-3 3H7a3 3 0 01-3-3z"/><path d="M12 3v11M8 10.500l4 4 4-4M4 15v3a3 3 0 003 3h10a3 3 0 003-3v-3"/></symbol>
+    <symbol id="in" viewBox="0 0 24 24"><path class="solid" d="M20.450 20.450h-3.550v-5.570c0-1.330-.020-3.040-1.850-3.040-1.860 0-2.140 1.450-2.140 2.940v5.670H9.350V9h3.410v1.560h.050c.480-.900 1.640-1.850 3.370-1.850 3.600 0 4.270 2.370 4.270 5.460v6.280zM5.340 7.430a2.060 2.060 0 110-4.120 2.060 2.060 0 010 4.120zM7.120 20.450H3.560V9h3.560v11.450z"/></symbol>
+    <symbol id="wa" viewBox="0 0 24 24"><path class="f" d="M3 21l1.300-4.700A9 9 0 1112 21a9 9 0 01-4.400-1.200z"/><path d="M3 21l1.300-4.700A9 9 0 117.700 19.800z"/><path d="M8.700 7.800c-1.200 1.200-.600 3.600 1.500 5.700s4.500 2.800 5.800 1.600l.300-1.300-2.200-1.200-1.100 1c-1.100-.500-2-1.400-2.500-2.500l1-1.100-1.300-2.300z"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><path class="f" d="M3 7l9 7 9-7v10a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M3.500 7l8.500 6.500L20.500 7"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path class="f" d="M12 21s7-6.200 7-11.500A7 7 0 005 9.500C5 14.800 12 21 12 21z"/><path d="M12 21s7-6.200 7-11.500A7 7 0 005 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></symbol>
+    <symbol id="case" viewBox="0 0 24 24"><path class="f" d="M3 13h18v5a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><rect x="3" y="7" width="18" height="13" rx="2.500"/><path d="M8.500 7V5.500A1.500 1.500 0 0110 4h4a1.500 1.500 0 011.500 1.500V7M3 13h18M12 11.500v3"/></symbol>
+    <symbol id="sad" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.500 16.500c1.800-2.400 5.200-2.400 7 0M8.500 9.500h.010M15.500 9.500h.010"/></symbol>
+    <symbol id="flat" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.500 15h7M8.500 9.500h.010M15.500 9.500h.010"/></symbol>
+    <symbol id="happy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 13.500c1.600 3.400 6.400 3.400 8 0zM8.500 9.500h.010M15.500 9.500h.010"/></symbol>
+    <symbol id="broom" viewBox="0 0 24 24"><path class="f" d="M7.500 11.500l5 5L9 21c-3 0-5.500-2-6-5z"/><path d="M20.500 3.500L13 11M9.500 9.500l5 5M7.500 11.500l5 5L9 21c-3 0-5.500-2-6-5zM6.500 17l1.500-1.500M18 15v4M16 17h4"/></symbol>
+    <symbol id="calc" viewBox="0 0 24 24"><rect class="f" x="7.500" y="6" width="9" height="4"/><rect x="4.500" y="3" width="15" height="18" rx="2.500"/><path d="M7.500 6h9v4h-9zM8.500 13.500h.010M12 13.500h.010M15.500 13.500h.010M8.500 17h.010M12 17h.010M15.500 17h.010"/></symbol>
+    <symbol id="report" viewBox="0 0 24 24"><path class="f" d="M14 3v5h5z"/><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8zM14 3v5h5M9 17v-3M12 17v-5.500M15 17v-2"/></symbol>
+    <symbol id="warn" viewBox="0 0 24 24"><path class="f" d="M12 4l9 16H3z"/><path d="M12 4l9 16H3zM12 10v4.500M12 17.300h.010"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path class="f" d="M4 20V8a4 4 0 014-4h8a4 4 0 014 4v8a4 4 0 01-4 4z"/><path d="M4 20V8a4 4 0 014-4h8a4 4 0 014 4v8a4 4 0 01-4 4zM8.500 12l2.500 2.500 4.500-5"/></symbol>
+    <symbol id="bolt" viewBox="0 0 24 24"><path class="f" d="M13 2.500L5 13.500h6l-1 8 8-11h-6z"/><path d="M13 2.500L5 13.500h6l-1 8 8-11h-6z"/></symbol>
+    <symbol id="layers" viewBox="0 0 24 24"><path class="f" d="M12 3l9 5-9 5-9-5z"/><path d="M12 3l9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="cal" viewBox="0 0 24 24"><path class="f" d="M4 5h16v5H4z"/><rect x="3.500" y="5" width="17" height="16" rx="2.500"/><path d="M3.500 10h17M8 3v4M16 3v4M8 15.500h8M13.500 13l2.500 2.500-2.500 2.500"/></symbol>
+    <symbol id="delta" viewBox="0 0 24 24"><path class="f" d="M4 10l4-6 4 6z"/><path d="M4 10l4-6 4 6zM12 14h8l-4 6zM18.500 4l-13 16"/></symbol>
+    <symbol id="nodes" viewBox="0 0 24 24"><rect class="f" x="3" y="9" width="6" height="6" rx="1.500"/><rect x="3" y="9" width="6" height="6" rx="1.500"/><rect x="16" y="3" width="5" height="5" rx="1.500"/><rect x="16" y="16" width="5" height="5" rx="1.500"/><path d="M9 12h3.500M16 5.500h-1.500a2 2 0 00-2 2v9a2 2 0 002 2H16"/></symbol>
+    <symbol id="send" viewBox="0 0 24 24"><path class="f" d="M21 3L10 14l-7-3.500z"/><path d="M21 3l-7 18-4-7-7-3.500zM21 3L10 14"/></symbol>
+    <symbol id="web" viewBox="0 0 24 24"><path class="f" d="M3 5h18v4H3z"/><rect x="3" y="4" width="18" height="16" rx="2.500"/><path d="M3 9h18M6 6.500h.010M8.500 6.500h.010M10 13l-2 2 2 2M14 13l2 2-2 2"/></symbol>
+    <symbol id="pivot" viewBox="0 0 24 24"><path class="f" d="M3 4h18v5H9v11H3z"/><rect x="3" y="4" width="18" height="16" rx="2.500"/><path d="M3 9h18M9 4v16M13 16l4-4M14 12h3v3"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><path class="f" d="M7 16h10v5H7z"/><rect x="6.500" y="2.500" width="11" height="19" rx="2.500"/><path d="M6.500 16h11M11 18.800h2"/></symbol>
+    <symbol id="wifi" viewBox="0 0 24 24"><rect class="f" x="3" y="14" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 17h.010M10.500 17h.010M17 14V9M13.500 6.500a5 5 0 017 0M11 4a8.500 8.500 0 0112 0"/></symbol>
+    <symbol id="store" viewBox="0 0 24 24"><path class="f" d="M3 9l2-5h14l2 5z"/><path d="M3 9l2-5h14l2 5zM5 9v11h14V9M10 20v-6h4v6"/></symbol>
+    <symbol id="head" viewBox="0 0 24 24"><path class="f" d="M3 13h4v6H5a2 2 0 01-2-2zM17 13h4v4a2 2 0 01-2 2h-2z"/><path d="M3 17v-5a9 9 0 0118 0v5M3 13h4v6H5a2 2 0 01-2-2zM17 13h4v4a2 2 0 01-2 2h-2zM19 19c0 1.500-1.500 2.500-5 2.500"/></symbol>
+    <symbol id="tap" viewBox="0 0 24 24"><circle class="f" cx="10" cy="8" r="5"/><path d="M10 13V8a1.500 1.500 0 013 0v5l4.500 1a2 2 0 011.500 2.300L18.300 21H11l-4-5a1.500 1.500 0 012-2l1 1zM6 9.500A5 5 0 1116.500 8"/></symbol>
+    <symbol id="chart" viewBox="0 0 24 24"><rect class="f" x="10" y="4" width="4.500" height="16" rx="1"/><rect x="3.500" y="12" width="4.500" height="8" rx="1"/><rect x="10" y="4" width="4.500" height="16" rx="1"/><rect x="16.500" y="8" width="4.500" height="12" rx="1"/></symbol>
+    <symbol id="target" viewBox="0 0 24 24"><circle class="f" cx="11" cy="13" r="4.500"/><circle cx="11" cy="13" r="8"/><circle cx="11" cy="13" r="4"/><path d="M11 13l6-6M17 7V4l3-1.500V5l2 .500L20 8h-3"/></symbol>
+    <symbol id="user" viewBox="0 0 24 24"><path class="f" d="M4 21a8 8 0 0116 0z"/><circle cx="12" cy="7.500" r="4"/><path d="M4 21a8 8 0 0116 0z"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle class="f" cx="12" cy="12" r="3.200"/><circle cx="12" cy="12" r="3.200"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect class="f" x="4.500" y="10.500" width="15" height="10.500" rx="2.500"/><rect x="4.500" y="10.500" width="15" height="10.500" rx="2.500"/><path d="M8 10.500V7.500a4 4 0 018 0v3M12 14.500v2.500"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><rect class="f" x="8" y="8" width="8" height="8"/><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+    <symbol id="cap" viewBox="0 0 24 24"><path class="f" d="M12 4l10 5-10 5L2 9z"/><path d="M12 4l10 5-10 5L2 9zM6 11.500V16c2 2.700 10 2.700 12 0v-4.500M22 9v6"/></symbol>
+    <symbol id="cv-i" viewBox="0 0 24 24"><rect class="f" x="8" y="7" width="4" height="4.500"/><rect x="4.500" y="3" width="15" height="18" rx="2.500"/><path d="M8 7h4v4.500H8zM14.500 7.500H16M14.500 11H16M8 14.500h8M8 17.500h5"/></symbol>
+    <symbol id="car" viewBox="0 0 24 24"><path class="f" d="M3 13h18v5H3z"/><path d="M5 13l1.800-5.500A2 2 0 018.700 6h6.600a2 2 0 011.900 1.500L19 13M3 18v-3a2 2 0 012-2h14a2 2 0 012 2v3zM5.500 18v2M18.500 18v2M7 15.500h1M16 15.500h1"/></symbol>
+    <symbol id="lake" viewBox="0 0 24 24"><path class="f" d="M2 15L9 5l4 5.500L15 8l7 7z"/><path d="M2 15L9 5l4 5.500L15 8l7 7zM3 18.500c1.500-1 3-1 4.500 0s3 1 4.500 0 3-1 4.500 0 3 1 4.500 0"/></symbol>
+    <symbol id="city" viewBox="0 0 24 24"><path class="f" d="M10 3h7v18h-7z"/><path d="M10 21V3h7v18M10 10H4v11h17V13h-4M13 7h1M13 11h1M13 15h1M7 14h.010M7 17.500h.010"/></symbol>
+    <symbol id="dome" viewBox="0 0 24 24"><path class="f" d="M6 11a6 6 0 0112 0z"/><path d="M6 11a6 6 0 0112 0zM12 5V2.500M4 11h16M5.500 11v10M18.500 11v10M3 21h18M9.500 21v-4a2.500 2.500 0 015 0v4"/></symbol>
+    <symbol id="fx" viewBox="0 0 24 24"><rect class="f" x="3" y="3" width="18" height="18" rx="4"/><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12.500 7.200c-2-.600-2.700.600-3 2.300L8 17M7.500 11h4M13 11.500l4 5M17 11.500l-4 5"/></symbol>
+    <symbol id="dash" viewBox="0 0 24 24"><rect class="f" x="13.500" y="3" width="7.500" height="5.500" rx="1.500"/><rect x="3" y="3" width="7.500" height="10" rx="1.500"/><rect x="13.500" y="3" width="7.500" height="5.500" rx="1.500"/><rect x="3" y="16" width="7.500" height="5" rx="1.500"/><rect x="13.500" y="11.500" width="7.500" height="9.500" rx="1.500"/></symbol>
+    <symbol id="gauge" viewBox="0 0 24 24"><path class="f" d="M12 18V6a9 9 0 019 9l-.500 3z"/><path d="M3.500 18a9 9 0 1117 0zM12 18l4-6M12 6v1.500M5.500 11l1.200.700"/></symbol>
+    <symbol id="team" viewBox="0 0 24 24"><path class="f" d="M3 20a6 6 0 0112 0z"/><circle cx="9" cy="9" r="3.500"/><path d="M3 20a6 6 0 0112 0zM15 5.800a3.500 3.500 0 010 6.400M17.500 15a6 6 0 013.500 5"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><rect class="f" x="3" y="4" width="6" height="6" rx="1.500"/><rect x="3" y="4" width="6" height="6" rx="1.500"/><rect x="3" y="14" width="6" height="6" rx="1.500"/><path d="M12.500 5.500H21M12.500 8.500H18M12.500 15.500H21M12.500 18.500H18"/></symbol>
+    <symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path class="f" d="M16 8l-2.500 5.500L8 16l2.500-5.500z"/><path d="M16 8l-2.500 5.500L8 16l2.500-5.500z"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path class="f" d="M5 3h4v18H5z"/><rect x="5" y="3" width="15" height="18" rx="2.500"/><path d="M9 3v18M3 7.500h3M3 12h3M3 16.500h3M12.500 8h4M12.500 11.500h4"/></symbol>
+    <symbol id="cube" viewBox="0 0 24 24"><path class="f" d="M12 12l8.500-4.700v9.400L12 21.500z"/><path d="M12 2.500l8.500 4.800v9.400L12 21.500l-8.500-4.800V7.300zM3.500 7.300L12 12l8.500-4.700M12 12v9.500"/></symbol>
+    <symbol id="db" viewBox="0 0 24 24"><path class="f" d="M4 12c0 1.700 3.600 3 8 3s8-1.300 8-3v6c0 1.700-3.600 3-8 3s-8-1.300-8-3z"/><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.700 3.600 3 8 3s8-1.300 8-3V6M4 12c0 1.700 3.600 3 8 3s8-1.300 8-3"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><rect class="f" x="3" y="4" width="18" height="16" rx="3"/><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8.500 9l-3 3 3 3M15.500 9l3 3-3 3M13.300 8l-2.600 8"/></symbol>
+    <symbol id="server" viewBox="0 0 24 24"><rect class="f" x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.500h.010M7 16.500h.010M11 7.500h6M11 16.500h6"/></symbol>
+    <symbol id="term" viewBox="0 0 24 24"><rect class="f" x="3" y="4" width="18" height="16" rx="3"/><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9l3 3-3 3M12.500 15.500H17"/></symbol>
+    <symbol id="plug" viewBox="0 0 24 24"><path class="f" d="M7 8h10v4a5 5 0 01-10 0z"/><path d="M7 8h10v4a5 5 0 01-10 0zM9.500 8V3M14.500 8V3M12 17v4.500"/></symbol>
+    <symbol id="hand" viewBox="0 0 24 24"><path class="f" d="M12 21s-8.500-4.800-8.500-11A4.700 4.700 0 0112 7.200 4.700 4.700 0 0120.500 10c0 6.200-8.500 11-8.500 11z"/><path d="M12 21s-8.500-4.800-8.500-11A4.700 4.700 0 0112 7.200 4.700 4.700 0 0120.500 10c0 6.200-8.500 11-8.500 11zM8.500 12.500l2.500 2.500 4.500-4.500"/></symbol>
+    <symbol id="go" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect class="f" x="8" y="8" width="13" height="13" rx="2.500"/><rect x="8" y="8" width="13" height="13" rx="2.500"/><path d="M4.500 16A1.500 1.500 0 013 14.500v-9A2.500 2.500 0 015.500 3h9A1.500 1.500 0 0116 4.500"/></symbol>
+  </svg>
 
   <!-- ============ NAV ============ -->
-  <header class="nav">
+  <header class="nav on-color">
     <div class="wrap nav-in">
-      <a href="#top" class="brand" aria-label="Kembali ke atas">
-        <span class="mark">AA</span>
-        <span>
-          <span class="brand-name">Albert Aritonang</span>
-          <span class="brand-role">Business Analyst</span>
-        </span>
+      <a href="#top" class="brand" aria-label="Albert Aritonang, kembali ke atas">
+        <span class="mark"><svg class="i"><use href="#logo"/></svg></span>
+        <span><b>Albert Aritonang</b><small>Business Analyst</small></span>
       </a>
-
-      <nav class="links" id="links" aria-label="Navigasi utama">
-        <a href="#projects">Projects</a>
-        <a href="#powerbi">Power BI</a>
-        <a href="#cv">CV</a>
-        <a href="#travel">Perjalanan Dinas</a>
-        <a href="#skills">Skills</a>
-        <a href="#kontak">Kontak</a>
+      <nav class="links" aria-label="Navigasi utama">
+        <a href="#projects">Projects</a><a href="#powerbi">Power BI</a><a href="#cv">CV</a><a href="#travel">Perjalanan Dinas</a><a href="#skills">Skills</a><a href="#kontak">Kontak</a>
       </nav>
-
-      <div class="nav-actions">
-        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Ganti mode terang/gelap">
-          <svg class="moon" viewBox="0 0 20 20" fill="currentColor"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
-          <svg class="sun" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg>
-        </button>
-        <button id="menu-btn" class="icon-btn menu-btn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="links">
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h14M3 10h14M3 14h14"/></svg>
-        </button>
-        <a href="mailto:rafaelart123@gmail.com" class="btn btn-red">Hubungi saya</a>
+      <div class="nav-act">
+        <button id="theme" class="theme" type="button" aria-label="Ganti mode terang/gelap"><svg class="i moon"><use href="#moon"/></svg><svg class="i sun"><use href="#sun"/></svg></button>
+        <a href="mailto:rafaelart123@gmail.com" class="btn b-white"><svg class="i"><use href="#mail"/></svg>Hubungi saya</a>
       </div>
     </div>
   </header>
 
   <!-- ============ HERO ============ -->
-  <div class="wrap hero-wrap" id="top">
-    <section class="hero" aria-labelledby="hero-title">
-      <svg class="trend" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="trendFill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#E3122C" stop-opacity=".28"/>
-            <stop offset="1" stop-color="#E3122C" stop-opacity="0"/>
-          </linearGradient>
-        </defs>
-        <path class="area" d="M0 330 L90 310 L170 322 L260 270 L350 290 L440 236 L530 252 L620 196 L710 214 L800 150 L890 168 L980 104 L1070 118 L1160 62 L1160 400 L0 400 Z"/>
-        <path class="line" d="M0 330 L90 310 L170 322 L260 270 L350 290 L440 236 L530 252 L620 196 L710 214 L800 150 L890 168 L980 104 L1070 118 L1160 62"/>
-        <circle cx="1160" cy="62" r="7"/>
-        <circle class="pulse" cx="1160" cy="62" r="7"/>
-      </svg>
-      <div class="hero-top">
-        <div>
-          <span class="status"><span class="dot"></span>Business Analyst di Telkomsel</span>
-          <p class="hello">Halo, selamat datang di portofolio saya. Saya</p>
-          <h1 id="hero-title"><span>Albert</span><span>Rapael</span><span>Aritonang</span></h1>
-          <p class="hero-lead">
-            Lulusan Sarjana Rekayasa Perangkat Lunak IT Del yang fokus di Business Analysis dan Data Analytics.
-            Sehari-hari mengelola analitik pelanggan, mengotomasi pengolahan data, dan menyusun insight dari performa bisnis.
-          </p>
-          <div class="hero-cta">
-            <a href="Albert_Rapael_Aritonang_CV.pdf" target="_blank" rel="noopener" class="btn btn-light">
-              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10m0 0l-4-4m4 4l4-4M4 17h12"/></svg>
-              Unduh CV
-            </a>
-            <a href="https://www.linkedin.com/in/albertaritonang/" target="_blank" rel="noopener" class="btn btn-outline-light">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
-              Lihat LinkedIn
-            </a>
-          </div>
-        </div>
-
-        <div class="portrait">
-          <div class="portrait-frame">
-            <img src="foto.png" alt="Foto profesional Albert Rapael Aritonang">
-            <div class="portrait-cap">
-              <b>Albert Rapael Aritonang</b>
-              <small>Business Analyst, Data Analytics</small>
-            </div>
-          </div>
-          <div class="loc"><span>Berbasis di</span><b>Indonesia 🇮🇩</b></div>
+  <section class="hero on-color" id="top" aria-labelledby="nama">
+    <div class="wrap hero-grid">
+      <div class="intro">
+        <p class="hello">Halo, selamat datang di portofolio saya. Saya</p>
+        <h1 id="nama"><span style="--w:149%">Albert </span><span style="--w:146.500%">Rapael </span><span style="--w:97%">Aritonang</span></h1>
+        <p class="lead">Lulusan Sarjana Rekayasa Perangkat Lunak IT Del yang fokus di Business Analysis dan Data Analytics. Sehari-hari mengelola analitik pelanggan, mengotomasi pengolahan data, dan menyusun insight dari performa bisnis.</p>
+        <div class="acts">
+          <a href="Albert_Rapael_Aritonang_CV.pdf" target="_blank" rel="noopener" class="btn b-white"><svg class="i"><use href="#down"/></svg>Unduh CV</a>
+          <a href="https://www.linkedin.com/in/albertaritonang/" target="_blank" rel="noopener" class="btn b-line"><svg class="i"><use href="#in"/></svg>Lihat LinkedIn</a>
         </div>
       </div>
+      <div class="portrait">
+        <div class="portrait-in">
+          <span class="init" aria-hidden="true">AA</span>
+          <img src="foto.png" alt="Foto profesional Albert Rapael Aritonang" onerror="this.remove()">
+        </div>
+        <div class="note n-loc"><svg class="i"><use href="#pin"/></svg><span><small>Berbasis di</small>Indonesia</span></div>
+        <div class="note n-job"><svg class="i"><use href="#case"/></svg><span>Business Analyst<br>di Telkomsel</span></div>
+      </div>
+    </div>
+  </section>
 
-      <div class="scale-block" aria-label="Skala survei tNPS 0 sampai 10">
-        <div class="scale-q">
-          <p>Setiap jawaban 0–10 dari pelanggan, saya olah jadi skor yang siap dibaca tim.</p>
-          <code>tNPS = % promotor − % detraktor</code>
-        </div>
-        <div class="scale" aria-hidden="true">
-          <span style="--i:0">0</span><span style="--i:1">1</span><span style="--i:2">2</span><span style="--i:3">3</span><span style="--i:4">4</span><span style="--i:5">5</span><span style="--i:6">6</span><span class="pa" style="--i:7">7</span><span class="pa" style="--i:8">8</span><span class="pr" style="--i:9">9</span><span class="pr" style="--i:10">10</span>
-        </div>
-        <div class="scale-legend">
-          <span class="l-d">Detraktor (0–6)</span>
-          <span class="l-p">Pasif</span>
-          <span class="l-r">Promotor</span>
-        </div>
+  <div class="ask-zone">
+    <section class="wrap ask on-color" aria-labelledby="tanya">
+      <div class="ask-top">
+        <h2 id="tanya">Seberapa mungkin Anda merekomendasikan Albert ke tim Anda?</h2>
+        <p>Setiap jawaban 0–10 dari pelanggan, saya olah jadi skor yang siap dibaca tim. Sekarang giliran Anda.</p>
+      </div>
+      <div class="scale" id="scale" role="group" aria-labelledby="tanya"></div>
+      <div class="legend">
+        <span><svg class="i"><use href="#sad"/></svg>Detraktor (0–6)</span>
+        <span><svg class="i"><use href="#flat"/></svg>Pasif (7–8)</span>
+        <span><svg class="i"><use href="#happy"/></svg>Promotor (9–10)</span>
+      </div>
+      <div class="answer" id="answer" aria-live="polite">
+        <p><code>tNPS = % promotor − % detraktor</code></p>
       </div>
     </section>
   </div>
 
-  <main class="wrap">
-
+  <main>
     <!-- ============ PROJECTS ============ -->
-    <section id="projects" aria-labelledby="projects-title">
-      <div class="sec-head">
-        <h2 id="projects-title">Tools yang saya bangun untuk kerja data tNPS</h2>
+    <section class="sec wrap" id="projects" aria-labelledby="h-proj">
+      <div class="head">
+        <h2 id="h-proj">Tools yang saya bangun untuk kerja data tNPS</h2>
         <p>Tiga aplikasi web yang saling menyambung: dari data survei mentah, ke skor tNPS, sampai laporan mingguan dan bulanan per channel.</p>
       </div>
 
       <ol class="flow">
-        <li><a href="#tool-cleansing"><span class="n">1</span><span><b>Bersihkan data</b><small>Rekap &amp; Data Cleansing Tool</small></span></a></li>
-        <li><a href="#tool-pivot"><span class="n">2</span><span><b>Hitung skor</b><small>tNPS Auto-Pivot Calculator</small></span></a></li>
-        <li><a href="#tool-report"><span class="n">3</span><span><b>Susun laporan</b><small>Rekap tNPS per Channel</small></span></a></li>
+        <li><a href="#tool-cleansing"><svg class="i"><use href="#broom"/></svg><span><b>Bersihkan data</b><small>Rekap &amp; Data Cleansing Tool</small></span></a></li>
+        <li><a href="#tool-pivot"><svg class="i"><use href="#calc"/></svg><span><b>Hitung skor</b><small>tNPS Auto-Pivot Calculator</small></span></a></li>
+        <li><a href="#tool-report"><svg class="i"><use href="#report"/></svg><span><b>Susun laporan</b><small>Rekap tNPS per Channel</small></span></a></li>
       </ol>
 
-      <div class="projects">
-        <!-- 1. Cleansing Tool -->
-        <article class="project panel" id="tool-cleansing">
-          <div class="project-body">
-            <span class="project-step"><span class="n">1</span>Bersihkan data</span>
-            <h3>Rekap &amp; Data Cleansing Tool</h3>
-            <p>
-              Aplikasi web mandiri yang mengotomasi pembersihan data dan rekap survei kepuasan pelanggan tNPS,
-              sehingga data siap dianalisis lebih cepat dan konsisten.
-            </p>
-            <div class="facts">
-              <div class="fact"><b>Masalah</b><span>Data survei mentah datang dengan baris ganda, kolom berantakan, dan format yang tidak seragam.</span></div>
-              <div class="fact"><b>Hasil</b><span>Dataset rapi dan konsisten, siap masuk ke tahap perhitungan skor.</span></div>
-            </div>
-            <div class="project-foot">
-              <div class="tags"><span class="tag">Data Processing</span><span class="tag">Data Cleansing</span><span class="tag">Web App</span></div>
-              <a href="https://rekapin-nps.vercel.app/" target="_blank" rel="noopener" class="btn btn-red">
-                Buka tool
-                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13L13 7M8 7h5v5"/></svg>
-              </a>
-            </div>
+      <!-- 1. Cleansing -->
+      <article class="proj" id="tool-cleansing">
+        <div>
+          <div class="title"><span class="step">1</span><h3>Rekap &amp; Data Cleansing Tool</h3></div>
+          <p class="desc">Aplikasi web mandiri yang mengotomasi pembersihan data dan rekap survei kepuasan pelanggan tNPS, sehingga data siap dianalisis lebih cepat dan konsisten.</p>
+          <ul class="facts">
+            <li><svg class="i"><use href="#warn"/></svg><div><b>Masalah</b><span>Data survei mentah datang dengan baris ganda, kolom berantakan, dan format yang tidak seragam.</span></div></li>
+            <li><svg class="i"><use href="#check"/></svg><div><b>Hasil</b><span>Dataset rapi dan konsisten, siap masuk ke tahap perhitungan skor.</span></div></li>
+          </ul>
+          <ul class="stack"><li><svg class="i"><use href="#db"/></svg>Data Processing</li><li><svg class="i"><use href="#broom"/></svg>Data Cleansing</li><li><svg class="i"><use href="#web"/></svg>Web App</li></ul>
+          <a href="https://rekapin-nps.vercel.app/" target="_blank" rel="noopener" class="btn b-red">Buka tool<svg class="i"><use href="#go"/></svg></a>
+        </div>
+        <div class="demo d-clean">
+          <div class="demo-top"><b id="clean-title">Data mentah</b><button class="btn b-red" type="button" id="clean-btn"><svg class="i"><use href="#broom"/></svg><span>Rapikan data</span></button></div>
+          <div class="sheet" id="sheet">
+            <table>
+              <thead><tr><th scope="col">Tanggal</th><th scope="col">Layanan</th><th scope="col">Skor</th></tr></thead>
+              <tbody>
+                <tr><td class="bad" data-c="03-01-2026">3/1/26</td><td class="bad" data-c="IndiHome">indihome</td><td>9</td></tr>
+                <tr class="dup"><td class="bad">2026-01-03</td><td class="bad">INDIHOME</td><td class="bad">9</td></tr>
+                <tr><td class="bad" data-c="04-01-2026">4 Jan 26</td><td>Mobile</td><td>7</td></tr>
+                <tr><td>04-01-2026</td><td class="bad" data-c="Mobile">MOBILE</td><td>10</td></tr>
+                <tr><td class="bad" data-c="05-01-2026">5 jan</td><td class="bad" data-c="IndiHome">Indi Home</td><td>4</td></tr>
+              </tbody>
+            </table>
           </div>
-          <div class="project-visual" aria-hidden="true">
-            <div class="clean">
-              <div class="rows messy"><small>Data mentah</small><span></span><span></span><span></span><span></span><span></span></div>
-              <div class="arrow"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12m-4-4l4 4-4 4"/></svg></div>
-              <div class="rows tidy"><small>Siap analisis</small><span></span><span></span><span></span><span></span></div>
-            </div>
-          </div>
-        </article>
+          <p class="small" id="clean-note" aria-live="polite">5 baris, 1 di antaranya ganda, format campur. Contoh data ilustratif.</p>
+        </div>
+      </article>
 
-        <!-- 2. tNPS Auto-Pivot -->
-        <article class="project panel flip" id="tool-pivot">
-          <div class="project-body">
-            <span class="project-step"><span class="n">2</span>Hitung skor</span>
-            <h3>tNPS Auto-Pivot Calculator</h3>
-            <p>
-              Kalkulator dan rekap otomatis untuk menghitung <strong>Transactional Net Promoter Score (tNPS)</strong> segmen Mobile dan IndiHome,
-              supaya kalkulasi metrik kepuasan pelanggan selesai instan dan akurat.
-            </p>
-            <div class="facts">
-              <div class="fact"><b>Fitur utama</b><span>Rekap data survei otomatis tanpa hitung manual, skor tNPS per kategori dan periode.</span></div>
-              <div class="fact"><b>Cakupan layanan</b><span>Lini utama Telkomsel: segmen Mobile dan IndiHome, diolah terstruktur.</span></div>
-            </div>
-            <div class="project-foot">
-              <div class="tags"><span class="tag">Auto-Pivot</span><span class="tag">tNPS Calculation</span><span class="tag">Mobile &amp; IndiHome</span></div>
-              <a href="https://tnps-autopivot.vercel.app/" target="_blank" rel="noopener" class="btn btn-red">
-                Buka tool
-                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13L13 7M8 7h5v5"/></svg>
-              </a>
-            </div>
-          </div>
-          <div class="project-visual" aria-hidden="true">
-            <div class="pivot">
-              <div class="pivot-head">Pivot tNPS <i>otomatis</i></div>
-              <div class="pivot-grid">
-                <span></span><span>Q1</span><span>Q2</span><span>Q3</span><span>Q4</span>
-                <span class="rl">Mobile</span><span class="c h4"></span><span class="c h5"></span><span class="c h4"></span><span class="c h5"></span>
-                <span class="rl">IndiHome</span><span class="c h3"></span><span class="c h4"></span><span class="c h2"></span><span class="c h4"></span>
-                <span class="rl">Complaint</span><span class="c h1"></span><span class="c h2"></span><span class="c h3"></span><span class="c h3"></span>
-                <span class="rl">Purchase</span><span class="c h5"></span><span class="c h4"></span><span class="c h5"></span><span class="c h5"></span>
-              </div>
-            </div>
-          </div>
-        </article>
+      <!-- 2. Auto-Pivot -->
+      <article class="proj p-calc" id="tool-pivot">
+        <div>
+          <div class="title"><span class="step">2</span><h3>tNPS <span style="white-space:nowrap">Auto-Pivot</span> Calculator</h3></div>
+          <p class="desc">Kalkulator dan rekap otomatis untuk menghitung <strong>Transactional Net Promoter Score (tNPS)</strong> segmen Mobile dan IndiHome, supaya kalkulasi metrik kepuasan pelanggan selesai instan dan akurat.</p>
+          <ul class="facts">
+            <li><svg class="i"><use href="#bolt"/></svg><div><b>Fitur utama</b><span>Rekap data survei otomatis tanpa hitung manual, skor tNPS per kategori dan periode.</span></div></li>
+            <li><svg class="i"><use href="#layers"/></svg><div><b>Cakupan layanan</b><span>Lini utama Telkomsel: segmen Mobile dan IndiHome, diolah terstruktur.</span></div></li>
+          </ul>
+          <ul class="stack"><li><svg class="i"><use href="#pivot"/></svg>Auto-Pivot</li><li><svg class="i"><use href="#calc"/></svg>tNPS Calculation</li><li><svg class="i"><use href="#phone"/></svg>Mobile &amp; IndiHome</li></ul>
+          <a href="https://tnps-autopivot.vercel.app/" target="_blank" rel="noopener" class="btn b-red">Buka tool<svg class="i"><use href="#go"/></svg></a>
+        </div>
+        <div class="demo d2 on-color" id="calc-demo">
+          <div class="score"><output id="score" for="r-pr r-pa r-de">46</output><p>Geser jumlah responden, skor tNPS langsung ikut berubah.</p></div>
+          <div class="bar" id="bar" aria-hidden="true"><i style="background:#0A6B4B"></i><i style="background:#fff"></i><i style="background:#8C1026"></i></div>
+          <div class="rng"><svg class="i"><use href="#happy"/></svg><label for="r-pr">Promotor</label><input id="r-pr" type="range" min="0" max="500" value="320"><output></output></div>
+          <div class="rng"><svg class="i"><use href="#flat"/></svg><label for="r-pa">Pasif</label><input id="r-pa" type="range" min="0" max="500" value="90"><output></output></div>
+          <div class="rng"><svg class="i"><use href="#sad"/></svg><label for="r-de">Detraktor</label><input id="r-de" type="range" min="0" max="500" value="90"><output></output></div>
+          <p class="small">Contoh perhitungan, angka ilustratif.</p>
+        </div>
+      </article>
 
-        <!-- 3. Rekap tNPS per Channel (BARU) -->
-        <article class="project panel is-new" id="tool-report">
-          <div class="project-body">
-            <span class="project-step"><span class="n">3</span>Susun laporan <span class="new-pill">Baru</span></span>
-            <h3>Rekap tNPS per Channel</h3>
-            <p>
-              Tool laporan untuk mengelola data tNPS <strong>IndiHome, Mobile, dan Non-assisted</strong> secara <strong>mingguan dan bulanan</strong>.
-              Hasilnya scorecard dan tabel laporan per channel, lengkap dengan perbandingan bulan ke bulan.
-            </p>
-            <div class="facts">
-              <div class="fact"><b>Periode fleksibel</b><span>Otomatis MTD dibanding periode yang sama bulan lalu, atau atur rentang tanggal sendiri.</span></div>
-              <div class="fact"><b>MoM dua cara</b><span>Tampilkan perubahan sebagai selisih poin atau pertumbuhan persen.</span></div>
-              <div class="fact"><b>Pemetaan channel</b><span>Atur unit mana yang masuk ke tiap channel, langsung berlaku tanpa unggah ulang.</span></div>
-              <div class="fact"><b>Siap dikirim</b><span>Salin tabel atau unduh Excel. Data diolah di browser, tidak dikirim ke server.</span></div>
-            </div>
-            <div class="project-foot">
-              <div class="tags"><span class="tag">Weekly &amp; Monthly</span><span class="tag">Scorecard</span><span class="tag">MoM Analysis</span><span class="tag">Non-assisted</span></div>
-              <a href="https://tnps-report-wam.vercel.app/" target="_blank" rel="noopener" class="btn btn-red">
-                Buka tool
-                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13L13 7M8 7h5v5"/></svg>
-              </a>
-            </div>
+      <!-- 3. Rekap per Channel -->
+      <article class="proj p-rep on-color" id="tool-report">
+        <div class="rep-top">
+          <div>
+            <div class="title"><span class="step">3</span><h3>Rekap tNPS per Channel <span class="new">Baru</span></h3></div>
+            <p class="desc">Tool laporan untuk mengelola data tNPS <strong>IndiHome, Mobile, dan Non-assisted</strong> secara <strong>mingguan dan bulanan</strong>. Hasilnya scorecard dan tabel laporan per channel, lengkap dengan perbandingan bulan ke bulan.</p>
+            <ul class="stack"><li><svg class="i"><use href="#cal"/></svg>Weekly &amp; Monthly</li><li><svg class="i"><use href="#gauge"/></svg>Scorecard</li><li><svg class="i"><use href="#delta"/></svg>MoM Analysis</li><li><svg class="i"><use href="#tap"/></svg>Non-assisted</li></ul>
+            <a href="https://tnps-report-wam.vercel.app/" target="_blank" rel="noopener" class="btn b-white">Buka tool<svg class="i"><use href="#go"/></svg></a>
           </div>
-          <div class="project-visual">
-            <div class="report" id="report-demo">
-              <div class="report-head">
-                <b>Rekap per channel</b>
-                <div class="seg" role="group" aria-label="Pilih periode contoh">
-                  <button type="button" data-p="w" aria-pressed="true">Mingguan</button>
-                  <button type="button" data-p="m" aria-pressed="false">Bulanan</button>
-                </div>
-              </div>
-              <div class="report-segs"><span>IndiHome</span><span>Mobile</span><span>Non-assisted</span></div>
-              <table>
-                <thead><tr><th scope="col">Channel</th><th scope="col">tNPS</th><th scope="col">MoM</th></tr></thead>
-                <tbody>
-                  <tr><td>GraPARI</td><td class="val" data-w="62,4" data-m="60,9">62,4</td><td class="val" data-w="+1,8" data-m="+0,7"><span class="chip up">+1,8</span></td></tr>
-                  <tr><td>Call Center</td><td class="val" data-w="48,1" data-m="50,3">48,1</td><td class="val" data-w="−0,6" data-m="+1,2"><span class="chip down">−0,6</span></td></tr>
-                  <tr><td>Digital</td><td class="val" data-w="55,0" data-m="53,8">55,0</td><td class="val" data-w="+2,3" data-m="−0,4"><span class="chip up">+2,3</span></td></tr>
-                  <tr><td>Non-assisted</td><td class="val" data-w="41,7" data-m="43,2">41,7</td><td class="val" data-w="+0,9" data-m="+1,5"><span class="chip up">+0,9</span></td></tr>
-                </tbody>
-              </table>
+          <div class="demo" id="report-demo">
+            <div class="demo-top"><b>Rekap per channel</b>
+              <div class="seg" role="group" aria-label="Pilih periode contoh"><button type="button" data-p="w" aria-pressed="true">Mingguan</button><button type="button" data-p="m" aria-pressed="false">Bulanan</button></div>
             </div>
-            <span class="visual-note">Contoh tampilan, angka ilustratif</span>
+            <table class="rep">
+              <thead><tr><th scope="col">Channel</th><th scope="col">tNPS</th><th scope="col">MoM</th></tr></thead>
+              <tbody>
+                <tr data-w="62,4|+1,8" data-m="60,9|+0,7"><td><span class="who"><svg class="i"><use href="#store"/></svg>GraPARI</span></td><td><span class="meter"><span></span><i></i></span></td><td></td></tr>
+                <tr data-w="48,1|−0,6" data-m="50,3|+1,2"><td><span class="who"><svg class="i"><use href="#head"/></svg>Call Center</span></td><td><span class="meter"><span></span><i></i></span></td><td></td></tr>
+                <tr data-w="55,0|+2,3" data-m="53,8|−0,4"><td><span class="who"><svg class="i"><use href="#phone"/></svg>Digital</span></td><td><span class="meter"><span></span><i></i></span></td><td></td></tr>
+                <tr data-w="41,7|+0,9" data-m="43,2|+1,5"><td><span class="who"><svg class="i"><use href="#tap"/></svg>Non-assisted</span></td><td><span class="meter"><span></span><i></i></span></td><td></td></tr>
+              </tbody>
+            </table>
+            <p class="small">Contoh tampilan, angka ilustratif.</p>
           </div>
-        </article>
-      </div>
+        </div>
+        <ul class="facts">
+          <li><svg class="i"><use href="#cal"/></svg><div><b>Periode fleksibel</b><span>Otomatis MTD dibanding periode yang sama bulan lalu, atau atur rentang tanggal sendiri.</span></div></li>
+          <li><svg class="i"><use href="#delta"/></svg><div><b>MoM dua cara</b><span>Tampilkan perubahan sebagai selisih poin atau pertumbuhan persen.</span></div></li>
+          <li><svg class="i"><use href="#nodes"/></svg><div><b>Pemetaan channel</b><span>Atur unit mana yang masuk ke tiap channel, langsung berlaku tanpa unggah ulang.</span></div></li>
+          <li><svg class="i"><use href="#send"/></svg><div><b>Siap dikirim</b><span>Salin tabel atau unduh Excel. Data diolah di browser, tidak dikirim ke server.</span></div></li>
+        </ul>
+      </article>
     </section>
 
     <!-- ============ POWER BI ============ -->
-    <section id="powerbi" aria-labelledby="bi-title">
-      <div class="sec-head">
-        <h2 id="bi-title">Dashboard untuk keputusan berbasis data</h2>
-        <p>Dashboard Customer Experience, tNPS analytics, monitoring operasional, dan business reporting yang saya bangun di Power BI.</p>
-      </div>
-
-      <div class="panel bi">
-        <dl class="bi-meta">
-          <div><dt>Peran</dt><dd>Business Analyst</dd></div>
-          <div><dt>Tools</dt><dd>Power BI &amp; Excel</dd></div>
-          <div><dt>Domain</dt><dd>Customer Experience</dd></div>
-          <div><dt>Fokus</dt><dd>tNPS Analytics</dd></div>
+    <section class="sec band" id="powerbi" aria-labelledby="h-bi">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="h-bi">Dashboard untuk keputusan berbasis data</h2>
+          <p>Dashboard Customer Experience, tNPS analytics, monitoring operasional, dan business reporting yang saya bangun di Power BI.</p>
+        </div>
+        <dl class="meta">
+          <div><svg class="i"><use href="#user"/></svg><span><dt>Peran</dt><dd>Business Analyst</dd></span></div>
+          <div><svg class="i"><use href="#chart"/></svg><span><dt>Tools</dt><dd>Power BI &amp; Excel</dd></span></div>
+          <div><svg class="i"><use href="#chat"/></svg><span><dt>Domain</dt><dd>Customer Experience</dd></span></div>
+          <div><svg class="i"><use href="#target"/></svg><span><dt>Fokus</dt><dd>tNPS Analytics</dd></span></div>
         </dl>
 
-        <div class="bi-tabs" role="tablist" aria-label="Pilih dashboard">
-          <button class="bi-tab" role="tab" id="tab-1" aria-controls="bi-1" aria-selected="true">tNPS Customer Experience</button>
-          <button class="bi-tab" role="tab" id="tab-2" aria-controls="bi-2" aria-selected="false" tabindex="-1">Customer Care NPS</button>
+        <div class="tabs" role="tablist" aria-label="Pilih dashboard">
+          <button class="tab" role="tab" id="tab-1" aria-controls="bi-1" aria-selected="true"><svg class="i"><use href="#gauge"/></svg>tNPS Customer Experience</button>
+          <button class="tab" role="tab" id="tab-2" aria-controls="bi-2" aria-selected="false" tabindex="-1"><svg class="i"><use href="#head"/></svg>Customer Care NPS</button>
         </div>
 
-        <div class="bi-panel" role="tabpanel" id="bi-1" aria-labelledby="tab-1">
-          <div class="bi-info">
+        <div class="view on-color" role="tabpanel" id="bi-1" aria-labelledby="tab-1">
+          <div class="view-top">
             <div>
-              <div class="badges"><span class="badge cx">Customer Experience</span><span class="badge pub">Laporan publik</span></div>
               <h3>tNPS Customer Experience Dashboard</h3>
               <p>Monitoring tNPS layanan Mobile dan IndiHome: tren sentimen pelanggan, complaint experience, purchase experience, dan interaction touchpoint.</p>
+              <span class="access"><svg class="i"><use href="#eye"/></svg>Laporan publik, bisa langsung dicoba</span>
             </div>
-            <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://app.powerbi.com/view?r=eyJrIjoiNjc3ODBiNzktZWZmZS00OTcwLWIyOWUtNzkzMTc2M2E2ZjFlIiwidCI6ImZjNzQzMDc1LTkzZWQtNGE1Yy04MmMwLWNhNWVhYzkxNDIyMCIsImMiOjEwfQ%3D%3D">Buka layar penuh</a>
+            <a class="btn b-white" target="_blank" rel="noopener" href="https://app.powerbi.com/view?r=eyJrIjoiNjc3ODBiNzktZWZmZS00OTcwLWIyOWUtNzkzMTc2M2E2ZjFlIiwidCI6ImZjNzQzMDc1LTkzZWQtNGE1Yy04MmMwLWNhNWVhYzkxNDIyMCIsImMiOjEwfQ%3D%3D"><svg class="i"><use href="#expand"/></svg>Buka layar penuh</a>
           </div>
-          <div class="frame">
-            <div class="frame-bar"><i></i><i></i><i></i><span>Dashboard interaktif</span></div>
-            <iframe title="tNPS Customer Experience Dashboard" loading="lazy" allowfullscreen src="https://app.powerbi.com/view?r=eyJrIjoiNjc3ODBiNzktZWZmZS00OTcwLWIyOWUtNzkzMTc2M2E2ZjFlIiwidCI6ImZjNzQzMDc1LTkzZWQtNGE1Yy04MmMwLWNhNWVhYzkxNDIyMCIsImMiOjEwfQ%3D%3D"></iframe>
-          </div>
+          <div class="screen"><iframe title="tNPS Customer Experience Dashboard" loading="lazy" allowfullscreen src="https://app.powerbi.com/view?r=eyJrIjoiNjc3ODBiNzktZWZmZS00OTcwLWIyOWUtNzkzMTc2M2E2ZjFlIiwidCI6ImZjNzQzMDc1LTkzZWQtNGE1Yy04MmMwLWNhNWVhYzkxNDIyMCIsImMiOjEwfQ%3D%3D"></iframe></div>
         </div>
 
-        <div class="bi-panel" role="tabpanel" id="bi-2" aria-labelledby="tab-2" hidden>
-          <div class="bi-info">
+        <div class="view on-color" role="tabpanel" id="bi-2" aria-labelledby="tab-2" hidden>
+          <div class="view-top">
             <div>
-              <div class="badges"><span class="badge cx">Customer Experience</span><span class="badge int">Laporan internal</span></div>
               <h3>Customer Care NPS Dashboard</h3>
               <p>Analitik NPS layanan Mobile dan IndiHome: total responden, distribusi promotor–detraktor, tren skor bulanan, performa per journey, unit layanan, dan promoter rate per regional.</p>
+              <span class="access"><svg class="i"><use href="#lock"/></svg>Pratinjau statis, laporan asli hanya untuk akun internal</span>
             </div>
-            <a class="btn btn-ghost" href="cx-operational.webp" target="_blank" rel="noopener">Lihat ukuran penuh</a>
+            <a class="btn b-white" href="cx-operational.webp" target="_blank" rel="noopener"><svg class="i"><use href="#expand"/></svg>Lihat ukuran penuh</a>
           </div>
-          <div class="frame">
-            <div class="frame-bar"><i></i><i></i><i></i><span>Pratinjau statis, laporan asli hanya untuk akun internal</span></div>
-            <a class="shot" href="cx-operational.webp" target="_blank" rel="noopener">
-              <img src="cx-operational.webp" width="1411" height="741" alt="Customer Care NPS Dashboard: KPI responden, NPS, distribusi promotor, tren skor, dan promoter rate per regional" loading="lazy">
-            </a>
-          </div>
+          <div class="screen"><a class="shot" href="cx-operational.webp" target="_blank" rel="noopener"><img src="cx-operational.webp" width="1411" height="741" alt="Customer Care NPS Dashboard: KPI responden, NPS, distribusi promotor, tren skor, dan promoter rate per regional" loading="lazy"></a></div>
         </div>
       </div>
     </section>
 
     <!-- ============ CV ============ -->
-    <section id="cv" class="panel cv" aria-labelledby="cv-title">
+    <section class="sec wrap cv" id="cv" aria-labelledby="h-cv">
       <div>
-        <h2 id="cv-title">Resume profesional</h2>
+        <h2 id="h-cv">Resume profesional</h2>
         <p>Rekam jejak karier, pendidikan Sarjana IT Del, dan kompetensi Business Analyst dalam satu dokumen.</p>
-        <div class="hero-cta">
-          <a href="Albert_Rapael_Aritonang_CV.pdf" download class="btn btn-red">Unduh PDF</a>
-          <a href="Albert_Rapael_Aritonang_CV.pdf" target="_blank" rel="noopener" class="btn btn-ghost">Buka layar penuh</a>
+        <ul class="track">
+          <li><span class="badge"><svg class="i"><use href="#case"/></svg></span><div><b>Business Analyst</b><span>Telkomsel, sekarang</span></div></li>
+          <li><span class="badge"><svg class="i"><use href="#cap"/></svg></span><div><b>Sarjana Rekayasa Perangkat Lunak</b><span>IT Del</span></div></li>
+        </ul>
+        <div class="acts">
+          <a href="Albert_Rapael_Aritonang_CV.pdf" download class="btn b-red"><svg class="i"><use href="#down"/></svg>Unduh PDF</a>
+          <a href="Albert_Rapael_Aritonang_CV.pdf" target="_blank" rel="noopener" class="btn b-line"><svg class="i"><use href="#expand"/></svg>Buka layar penuh</a>
         </div>
       </div>
-      <div class="cv-preview">
-        <iframe src="Albert_Rapael_Aritonang_CV.pdf" title="Pratinjau CV Albert Rapael Aritonang" loading="lazy"></iframe>
-      </div>
+      <div class="paper"><iframe src="Albert_Rapael_Aritonang_CV.pdf" title="Pratinjau CV Albert Rapael Aritonang" loading="lazy"></iframe></div>
     </section>
 
     <!-- ============ TRAVEL ============ -->
-    <section id="travel" aria-labelledby="travel-title">
-      <div class="sec-head">
-        <h2 id="travel-title">Turun langsung ke lapangan</h2>
+    <section class="wrap" id="travel" aria-labelledby="h-trip">
+      <div class="head">
+        <h2 id="h-trip">Turun langsung ke lapangan</h2>
         <p>Dokumentasi perjalanan dinas untuk mendukung evaluasi Customer Experience dan koordinasi operasional regional.</p>
       </div>
-      <div class="trips">
-        <figure class="trip">
-          <img src="balige.jpg" alt="Dokumentasi perjalanan dinas di Balige" loading="lazy">
-          <figcaption class="trip-cap"><small>Sumatera Utara</small><h3>Balige</h3><p>Perjalanan dinas dan kegiatan lapangan.</p></figcaption>
-        </figure>
-        <figure class="trip">
-          <img src="semarang.jpg" alt="Dokumentasi perjalanan dinas di Semarang" loading="lazy">
-          <figcaption class="trip-cap"><small>Jawa Tengah</small><h3>Semarang</h3><p>Perjalanan dinas dan kegiatan lapangan.</p></figcaption>
-        </figure>
-        <figure class="trip">
-          <img src="medan.jpg" alt="Dokumentasi perjalanan dinas di Medan" loading="lazy">
-          <figcaption class="trip-cap"><small>Sumatera Utara</small><h3>Medan</h3><p>Perjalanan dinas dan kegiatan lapangan.</p></figcaption>
-        </figure>
+      <div class="trips" id="trips">
+        <button type="button" class="trip on-color open" aria-pressed="true"><img src="balige.jpg" alt="Dokumentasi perjalanan dinas di Balige" loading="lazy" onerror="this.remove()"><span class="cap"><svg class="i"><use href="#lake"/></svg><b>Balige</b><span>Sumatera Utara</span></span></button>
+        <button type="button" class="trip on-color" aria-pressed="false"><img src="semarang.jpg" alt="Dokumentasi perjalanan dinas di Semarang" loading="lazy" onerror="this.remove()"><span class="cap"><svg class="i"><use href="#dome"/></svg><b>Semarang</b><span>Jawa Tengah</span></span></button>
+        <button type="button" class="trip on-color" aria-pressed="false"><img src="medan.jpg" alt="Dokumentasi perjalanan dinas di Medan" loading="lazy" onerror="this.remove()"><span class="cap"><svg class="i"><use href="#city"/></svg><b>Medan</b><span>Sumatera Utara</span></span></button>
       </div>
     </section>
 
     <!-- ============ SKILLS ============ -->
-    <section id="skills" aria-labelledby="skills-title">
-      <div class="sec-head">
-        <h2 id="skills-title">Yang saya pakai setiap hari</h2>
-      </div>
-      <div class="panel skills">
-        <div class="skill">
-          <div class="skill-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V12M10 20V6M15 20v-9M20 20V4"/></svg></div>
-          <h3>Power BI &amp; visualisasi</h3>
-          <div class="tags"><span class="tag">Power BI</span><span class="tag">DAX &amp; Power Query</span><span class="tag">Interactive Dashboards</span><span class="tag">KPI Reporting</span></div>
-        </div>
-        <div class="skill">
-          <div class="skill-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg></div>
-          <h3>Microsoft Suite &amp; kolaborasi</h3>
-          <div class="tags"><span class="tag">Excel (Advanced)</span><span class="tag">Microsoft Teams</span><span class="tag">Lists &amp; Power Apps</span><span class="tag">Data Cleansing &amp; Pivot</span></div>
-        </div>
-        <div class="skill">
-          <div class="skill-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div>
-          <h3>Anaconda &amp; data environment</h3>
-          <div class="tags"><span class="tag">Anaconda Navigator</span><span class="tag">Jupyter Notebook</span><span class="tag">Python Data Libraries</span><span class="tag">Dataset Modeling</span></div>
-        </div>
-        <div class="skill">
-          <div class="skill-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div>
-          <h3>Bahasa pemrograman</h3>
-          <div class="tags"><span class="tag">PHP &amp; Laravel 8</span><span class="tag">Python</span><span class="tag">HTML / CSS / JavaScript</span><span class="tag">REST APIs</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ KONTAK ============ -->
-    <section class="contact" id="kontak" aria-labelledby="kontak-title">
-      <svg class="contact-trend" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 270 L110 250 L220 262 L330 215 L440 232 L550 180 L660 196 L770 140 L880 156 L990 100 L1100 112 L1200 70"/>
-        <circle cx="990" cy="100" r="6"/>
-      </svg>
-
+    <section class="sec wrap" id="skills" aria-labelledby="h-skill">
+      <div class="head"><h2 id="h-skill">Yang saya pakai setiap hari</h2></div>
       <div>
-        <h2 id="kontak-title">Mari ngobrol soal data</h2>
-        <p class="contact-lead">Terbuka untuk diskusi analitik pelanggan, dashboard Power BI, otomasi data, maupun peluang kolaborasi.</p>
-        <span class="avail"><span class="dot"></span>Terbuka untuk peluang kerja, freelance, dan kolaborasi</span>
-      </div>
-
-      <div class="contact-list">
-        <div class="c-item primary">
-          <span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
-          <span class="c-text"><small>Email</small><b>rafaelart123@gmail.com</b></span>
-          <button class="copy-btn" type="button" data-email="rafaelart123@gmail.com">Salin</button>
-        </div>
-        <a class="c-item" href="https://wa.me/6285311807993" target="_blank" rel="noopener">
-          <span class="c-ico wa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.05 21.5h-.01a9.4 9.4 0 01-4.8-1.31l-.34-.2-3.57.94.95-3.48-.22-.36a9.43 9.43 0 01-1.44-5.03c0-5.2 4.24-9.44 9.45-9.44 2.52 0 4.89.98 6.67 2.77a9.38 9.38 0 012.76 6.68c0 5.2-4.24 9.43-9.45 9.43zm8.04-17.47A11.3 11.3 0 0012.05.7C5.78.7.68 5.8.68 12.06c0 2 .52 3.96 1.52 5.68L.6 23.5l5.9-1.55a11.33 11.33 0 005.54 1.41h.01c6.26 0 11.36-5.1 11.36-11.36 0-3.03-1.18-5.89-3.32-8.03z"/></svg></span>
-          <span class="c-text"><small>WhatsApp</small><b>+62 853-1180-7993</b></span>
-          <svg class="c-go" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13L13 7M8 7h5v5"/></svg>
-        </a>
-        <a class="c-item" href="https://www.linkedin.com/in/albertaritonang/" target="_blank" rel="noopener">
-          <span class="c-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></span>
-          <span class="c-text"><small>LinkedIn</small><b>in/albertaritonang</b></span>
-          <svg class="c-go" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13L13 7M8 7h5v5"/></svg>
-        </a>
-        <a class="c-item" href="Albert_Rapael_Aritonang_CV.pdf" target="_blank" rel="noopener">
-          <span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M12 12v6m0 0l-3-3m3 3l3-3"/></svg></span>
-          <span class="c-text"><small>Curriculum vitae</small><b>Unduh CV (PDF)</b></span>
-          <svg class="c-go" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13L13 7M8 7h5v5"/></svg>
-        </a>
+        <div class="skill"><h3><svg class="i"><use href="#chart"/></svg>Power BI &amp; visualisasi</h3>
+          <ul><li><svg class="i"><use href="#chart"/></svg>Power BI</li><li><svg class="i"><use href="#fx"/></svg>DAX &amp; Power Query</li><li><svg class="i"><use href="#dash"/></svg>Interactive Dashboards</li><li><svg class="i"><use href="#gauge"/></svg>KPI Reporting</li></ul></div>
+        <div class="skill"><h3><svg class="i"><use href="#pivot"/></svg>Microsoft Suite &amp; kolaborasi</h3>
+          <ul><li><svg class="i"><use href="#calc"/></svg>Excel (Advanced)</li><li><svg class="i"><use href="#team"/></svg>Microsoft Teams</li><li><svg class="i"><use href="#list"/></svg>Lists &amp; Power Apps</li><li><svg class="i"><use href="#broom"/></svg>Data Cleansing &amp; Pivot</li></ul></div>
+        <div class="skill"><h3><svg class="i"><use href="#db"/></svg>Anaconda &amp; data environment</h3>
+          <ul><li><svg class="i"><use href="#compass"/></svg>Anaconda Navigator</li><li><svg class="i"><use href="#book"/></svg>Jupyter Notebook</li><li><svg class="i"><use href="#layers"/></svg>Python Data Libraries</li><li><svg class="i"><use href="#cube"/></svg>Dataset Modeling</li></ul></div>
+        <div class="skill"><h3><svg class="i"><use href="#code"/></svg>Bahasa pemrograman</h3>
+          <ul><li><svg class="i"><use href="#server"/></svg>PHP &amp; Laravel 8</li><li><svg class="i"><use href="#term"/></svg>Python</li><li><svg class="i"><use href="#web"/></svg>HTML / CSS / JavaScript</li><li><svg class="i"><use href="#plug"/></svg>REST APIs</li></ul></div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="wrap foot">
-      <span>© 2026 Albert Rapael Aritonang</span>
-      <a href="mailto:rafaelart123@gmail.com">rafaelart123@gmail.com</a>
+  <!-- ============ KONTAK ============ -->
+  <section class="sec contact on-color" id="kontak" aria-labelledby="h-kontak">
+    <div class="wrap">
+      <h2 id="h-kontak">Mari ngobrol soal data</h2>
+      <div class="c-row">
+        <div>
+          <p>Terbuka untuk diskusi analitik pelanggan, dashboard Power BI, otomasi data, maupun peluang kolaborasi.</p>
+          <div class="open-to"><svg class="i"><use href="#hand"/></svg>Terbuka untuk peluang kerja, freelance, dan kolaborasi</div>
+        </div>
+        <ul class="c-list">
+          <li><a href="mailto:rafaelart123@gmail.com"><svg class="i"><use href="#mail"/></svg><span><small>Email</small><b>rafaelart123@gmail.com</b></span></a><button class="btn b-dark" type="button" id="copy" data-email="rafaelart123@gmail.com" aria-live="polite"><svg class="i"><use href="#copy"/></svg><span>Salin</span></button></li>
+          <li><a href="https://wa.me/6285311807993" target="_blank" rel="noopener"><svg class="i"><use href="#wa"/></svg><span><small>WhatsApp</small><b>+62 853-1180-7993</b></span><svg class="i go"><use href="#go"/></svg></a></li>
+          <li><a href="https://www.linkedin.com/in/albertaritonang/" target="_blank" rel="noopener"><svg class="i"><use href="#in"/></svg><span><small>LinkedIn</small><b>in/albertaritonang</b></span><svg class="i go"><use href="#go"/></svg></a></li>
+          <li><a href="Albert_Rapael_Aritonang_CV.pdf" target="_blank" rel="noopener"><svg class="i"><use href="#cv-i"/></svg><span><small>Curriculum vitae</small><b>Unduh CV (PDF)</b></span><svg class="i go"><use href="#go"/></svg></a></li>
+        </ul>
+      </div>
     </div>
-  </footer>
+  </section>
+  <footer class="on-color"><div class="wrap foot"><span>© 2026 Albert Rapael Aritonang</span><a href="mailto:rafaelart123@gmail.com">rafaelart123@gmail.com</a></div></footer>
+
+  <!-- Navigasi bawah untuk HP -->
+  <nav class="dock" aria-label="Navigasi cepat">
+    <a href="#projects"><svg class="i"><use href="#web"/></svg>Projects</a>
+    <a href="#powerbi"><svg class="i"><use href="#chart"/></svg>Power BI</a>
+    <a href="#cv"><svg class="i"><use href="#cv-i"/></svg>CV</a>
+    <a href="#travel"><svg class="i"><use href="#car"/></svg>Dinas</a>
+    <a href="#skills"><svg class="i"><use href="#layers"/></svg>Skills</a>
+    <a href="#kontak"><svg class="i"><use href="#chat"/></svg>Kontak</a>
+  </nav>
 
   <script>
+    var $ = function (s, r) { return (r || document).querySelector(s); };
+    var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
     // Tema terang/gelap
+    $('#theme').addEventListener('click', function () {
+      var root = document.documentElement, dark = root.getAttribute('data-theme') === 'dark';
+      if (dark) root.removeAttribute('data-theme'); else root.setAttribute('data-theme', 'dark');
+      try { localStorage.setItem('theme', dark ? 'light' : 'dark'); } catch (e) {}
+    });
+
+    // Tandai menu bagian yang sedang dibaca
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          $$('.links a, .dock a').forEach(function (a) {
+            if (a.getAttribute('href') === '#' + e.target.id) a.classList.toggle('here', e.isIntersecting);
+          });
+        });
+      }, { rootMargin: '-45% 0px -54% 0px' });
+      ['projects', 'powerbi', 'cv', 'travel', 'skills', 'kontak'].forEach(function (id) { io.observe(document.getElementById(id)); });
+    }
+
+    // Pertanyaan 0–10
     (function () {
-      var root = document.documentElement;
-      var meta = document.getElementById('theme-color-meta');
-      function sync() { meta.setAttribute('content', root.getAttribute('data-theme') === 'dark' ? '#08111D' : '#ECEFF3'); }
-      sync();
-      document.getElementById('theme-toggle').addEventListener('click', function () {
-        var dark = root.getAttribute('data-theme') === 'dark';
-        if (dark) root.removeAttribute('data-theme'); else root.setAttribute('data-theme', 'dark');
-        try { localStorage.setItem('theme', dark ? 'light' : 'dark'); } catch (e) {}
-        sync();
+      var scale = $('#scale'), out = $('#answer');
+      function reply(n) {
+        if (n <= 6) return ['Detraktor. Terima kasih sudah jujur. Mungkin tiga tools di bawah bisa mengubah skor Anda.', '#projects', 'web', 'Lihat projects'];
+        if (n <= 8) return ['Pasif. Sudah dekat. Coba lihat dashboard Power BI yang saya bangun.', '#powerbi', 'chart', 'Lihat dashboard'];
+        return ['Promotor. Terima kasih! Langkah berikutnya tinggal ngobrol.', '#kontak', 'chat', 'Lihat kontak'];
+      }
+      for (var n = 0; n <= 10; n++) (function (n) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.textContent = n; b.className = n <= 6 ? 'd' : n <= 8 ? 'p' : 'r';
+        b.style.setProperty('--n', n); b.setAttribute('aria-pressed', 'false');
+        b.addEventListener('click', function () {
+          scale.classList.add('picked');
+          $$('button', scale).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+          var r = reply(n);
+          out.innerHTML = '<p><b>' + n + '.</b> ' + r[0] + ' <span class="small">(Jawaban ini tidak disimpan.)</span></p><a class="btn b-white" href="' + r[1] + '"><svg class="i"><use href="#' + r[2] + '"/></svg>' + r[3] + '</a>';
+        });
+        scale.appendChild(b);
+      })(n);
+    })();
+
+    // Demo 1: rapikan data
+    (function () {
+      var sheet = $('#sheet'), btn = $('#clean-btn'), cells = $$('[data-c]', sheet), tidy = false;
+      cells.forEach(function (c) { c.dataset.raw = c.textContent; });
+      btn.addEventListener('click', function () {
+        tidy = !tidy;
+        sheet.classList.toggle('tidy', tidy);
+        cells.forEach(function (c) { c.textContent = tidy ? c.dataset.c : c.dataset.raw; });
+        $('span', btn).textContent = tidy ? 'Ulangi' : 'Rapikan data';
+        $('#clean-title').textContent = tidy ? 'Siap analisis' : 'Data mentah';
+        $('#clean-note').textContent = (tidy ? '4 baris, baris ganda dihapus, format seragam.' : '5 baris, 1 di antaranya ganda, format campur.') + ' Contoh data ilustratif.';
       });
     })();
 
-    // Menu mobile
+    // Demo 2: kalkulator tNPS
     (function () {
-      var btn = document.getElementById('menu-btn'), links = document.getElementById('links');
-      btn.addEventListener('click', function () {
-        var open = links.classList.toggle('open');
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      });
-      links.querySelectorAll('a').forEach(function (a) {
-        a.addEventListener('click', function () { links.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); });
-      });
+      var ins = $$('#calc-demo input'), segs = $$('#bar i');
+      function run() {
+        var v = ins.map(function (i) { return +i.value; }), t = v[0] + v[1] + v[2];
+        ins.forEach(function (i, k) {
+          i.nextElementSibling.innerHTML = v[k] + '<span class="pct"> (' + (t ? Math.round(v[k] / t * 100) : 0) + '%)</span>';
+          segs[k].style.flex = (v[k] || .001) + ' 1 0';
+        });
+        $('#score').textContent = t ? String(Math.round((v[0] - v[2]) / t * 100)).replace('-', '−') : '–';
+      }
+      ins.forEach(function (i) { i.addEventListener('input', run); });
+      run();
+    })();
+
+    // Demo 3: Mingguan / Bulanan
+    (function () {
+      var box = $('#report-demo'), btns = $$('.seg button', box);
+      function show(p) {
+        btns.forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.p === p ? 'true' : 'false'); });
+        $$('tbody tr', box).forEach(function (tr) {
+          var d = tr.dataset[p].split('|');
+          $('.meter span', tr).textContent = d[0];
+          $('.meter i', tr).style.setProperty('--v', parseFloat(d[0].replace(',', '.')) + '%');
+          tr.lastElementChild.innerHTML = '<span class="chip ' + (d[1].charAt(0) === '+' ? 'up' : 'down') + '">' + d[1] + '</span>';
+        });
+      }
+      btns.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.p); }); });
+      show('w');
     })();
 
     // Tab Power BI
     (function () {
-      var tabs = Array.prototype.slice.call(document.querySelectorAll('.bi-tab'));
+      var tabs = $$('.tab');
       function select(tab) {
         tabs.forEach(function (t) {
-          var on = t === tab, panel = document.getElementById(t.getAttribute('aria-controls'));
-          t.setAttribute('aria-selected', on ? 'true' : 'false');
-          t.tabIndex = on ? 0 : -1;
-          panel.hidden = !on;
+          var on = t === tab;
+          t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1;
+          document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
         });
       }
       tabs.forEach(function (t, i) {
         t.addEventListener('click', function () { select(t); });
         t.addEventListener('keydown', function (e) {
           if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-          var next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
-          select(next); next.focus();
+          var next = tabs[(i + 1) % tabs.length]; select(next); next.focus();
         });
       });
     })();
 
-    // Contoh laporan: ganti Mingguan / Bulanan
-    (function () {
-      var box = document.getElementById('report-demo');
-      var btns = box.querySelectorAll('.seg button');
-      btns.forEach(function (b) {
-        b.addEventListener('click', function () {
-          if (b.getAttribute('aria-pressed') === 'true') return;
-          btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-          var key = b.dataset.p;
-          box.classList.add('swap');
-          setTimeout(function () {
-            box.querySelectorAll('td.val').forEach(function (td) {
-              var v = td.dataset[key];
-              if (td.querySelector('.chip')) {
-                var up = v.charAt(0) === '+';
-                td.innerHTML = '<span class="chip ' + (up ? 'up' : 'down') + '">' + v + '</span>';
-              } else {
-                td.textContent = v;
-              }
-            });
-            box.classList.remove('swap');
-          }, 180);
-        });
+    // Foto perjalanan: klik untuk melebarkan
+    $$('.trip').forEach(function (t, _, all) {
+      t.addEventListener('click', function () {
+        all.forEach(function (x) { x.classList.toggle('open', x === t); x.setAttribute('aria-pressed', x === t ? 'true' : 'false'); });
       });
-    })();
+    });
 
     // Salin email
-    document.querySelectorAll('.copy-btn').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var done = function () {
-          b.textContent = 'Tersalin'; b.classList.add('done');
-          setTimeout(function () { b.textContent = 'Salin'; b.classList.remove('done'); }, 2000);
-        };
-        if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.email).then(done, function () { location.href = 'mailto:' + b.dataset.email; });
-        else location.href = 'mailto:' + b.dataset.email;
-      });
+    $('#copy').addEventListener('click', function () {
+      var b = this, label = $('span', b), mail = b.dataset.email;
+      function fallback() { location.href = 'mailto:' + mail; }
+      if (!navigator.clipboard) return fallback();
+      navigator.clipboard.writeText(mail).then(function () {
+        label.textContent = 'Tersalin';
+        setTimeout(function () { label.textContent = 'Salin'; }, 2000);
+      }, fallback);
     });
   </script>
 </body>
